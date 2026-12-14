@@ -20,13 +20,21 @@ Generado en build: `/llms.txt`, `/llms-full.txt`, `/robots.txt`, `/sitemap.xml` 
 
 Dominio: `NEXT_PUBLIC_SITE_URL=https://tu-dominio.com npm run build`. Busca `TODO` para los placeholders pendientes.
 
+## CMS (fermelgar1/cms)
+
+Editor en https://cms.fernandomelgar.dev. Flujo: editar → "Guardar" (local) → "Publicar" = un commit en `main` vía GitHub App → CI (`npm run media` + build) → deploy en Cloudflare.
+
+- Contrato: `cms.config.json` (singleton `content/{locale}.json` + folder `content/blog/{locale}/*.md`); esquemas generados con `npm run content` (`content/schema.json`, `content/blog.schema.json`). Tras cambiar `src/content/schema.ts` o `blog.ts`, regenerarlos y commitearlos.
+- Imágenes: el CMS guarda URLs `https://cms.fernandomelgar.dev/media/sitio-dental/<sha256>.<ext>`; el build las descarga y optimiza y falla con cualquier otro origen.
+- Alta (una vez): instalar la GitHub App del CMS en este repo (contents: write, deployments: read) y registrar el sitio desde el CMS (admin → "Registrar un sitio": `fermelgar1/sitio-dental`, rama `main`, `cms.config.json`). Invitar editores desde "Miembros".
+
 ## Deploy (GitHub Actions → Cloudflare Workers, static assets)
 
 `.github/workflows/ci.yml`: en cada PR corre lint + build (incluye `npm run media`: imágenes del CMS → AVIF/WebP, con caché de `.cache/media`); en cada push a `main` además despliega `out/` con `wrangler deploy` (lee `wrangler.jsonc`). Se usa Workers static assets —el reemplazo recomendado de Pages— con los mismos `_redirects`/`_headers`.
 
 Configurar una vez (repo → Settings → Secrets and variables → Actions):
 - Secreto `CLOUDFLARE_API_TOKEN` (plantilla *Edit Cloudflare Workers*).
-- Variables `CLOUDFLARE_ACCOUNT_ID` y `NEXT_PUBLIC_SITE_URL=https://<dominio>` (TODO: dominio real; mientras falte cualquiera de las dos, el job `deploy` se omite) y `CMS_MEDIA_ORIGIN`.
+- Variables `CLOUDFLARE_ACCOUNT_ID` y `NEXT_PUBLIC_SITE_URL=https://<dominio>` (TODO: dominio real; mientras falte cualquiera de las dos, el job `deploy` se omite) y `CMS_MEDIA_ORIGIN=https://cms.fernandomelgar.dev`.
 - Si el Worker estaba conectado a Git en Cloudflare (Workers Builds), desconectarlo para no desplegar dos veces.
 
 Estado del deploy para el CMS:
