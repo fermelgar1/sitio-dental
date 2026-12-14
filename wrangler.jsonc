@@ -1,14 +1,12 @@
 // Cloudflare Workers (static assets): sirve el export estático de `out/`.
 // _redirects y _headers dentro de out/ se aplican igual que en Pages.
 {
-  "name": "portafolio",
+  "name": "sitio-dental",
   "compatibility_date": "2026-11-25",
-  // Dominio canónico (apex). www → apex se hace con una Redirect Rule en el dashboard.
-  "routes": [
-    { "pattern": "fernandomelgar.dev", "custom_domain": true },
-    { "pattern": "www.fernandomelgar.dev", "custom_domain": true }
-  ],
-  "workers_dev": false,
+  // TODO: dominio real del consultorio. Al tenerlo, declarar el apex como canónico:
+  // "routes": [{ "pattern": "dominio.com", "custom_domain": true }, { "pattern": "www.dominio.com", "custom_domain": true }],
+  // y cambiar workers_dev a false. www → apex se hace con una Redirect Rule en el dashboard.
+  "workers_dev": true,
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
