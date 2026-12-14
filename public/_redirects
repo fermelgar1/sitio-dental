@@ -1,2 +1,2 @@
-# Cloudflare Pages: 301 real de la raíz al idioma por defecto (el meta refresh de "/" queda como respaldo).
+# Cloudflare (static assets): 301 real de la raíz al idioma por defecto (el meta refresh de "/" queda como respaldo).
 /  /es/  301

@@ -26,7 +26,7 @@ Dominio: `NEXT_PUBLIC_SITE_URL=https://tu-dominio.com npm run build`. Busca `TOD
 
 Configurar una vez (repo → Settings → Secrets and variables → Actions):
 - Secreto `CLOUDFLARE_API_TOKEN` (plantilla *Edit Cloudflare Workers*).
-- Variables `CLOUDFLARE_ACCOUNT_ID` (mientras falte, el job `deploy` se omite), `NEXT_PUBLIC_SITE_URL=https://<dominio>` (TODO: dominio real) y `CMS_MEDIA_ORIGIN`.
+- Variables `CLOUDFLARE_ACCOUNT_ID` y `NEXT_PUBLIC_SITE_URL=https://<dominio>` (TODO: dominio real; mientras falte cualquiera de las dos, el job `deploy` se omite) y `CMS_MEDIA_ORIGIN`.
 - Si el Worker estaba conectado a Git en Cloudflare (Workers Builds), desconectarlo para no desplegar dos veces.
 
 Estado del deploy para el CMS:
