@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog">): P
       title: blog.metaTitle,
       description: blog.metaDescription,
       url,
-      siteName: siteConfig.businessName,
+      siteName: siteConfig.name,
       locale: localeTags[lang].og,
       images: [{ url: absoluteUrl(siteConfig.ogImage[lang]), width: 1200, height: 630 }],
     },

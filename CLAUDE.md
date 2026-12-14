@@ -18,7 +18,7 @@ Next.js 16 App Router con `output: "export"` (SSG puro, sin servidor) + Tailwind
 - Imágenes del CMS: campos `image()` (`src/content/image.ts`, `{src, alt}`, `widget: "image"`) → `scripts/media.mjs` (`npm run media`, en predev/prebuild) valida origen `CMS_MEDIA_ORIGIN`, descarga a `.cache/media/`, genera AVIF/WebP + og JPEG con sharp en `public/media/` y el manifiesto `.cache/media-manifest.json` → `<CmsImage>` / `cmsOgImage()` (`src/lib/media.ts`; lectura del manifiesto en `src/content/media.ts`). Imágenes del cuerpo Markdown: `bodyImageUrls` las recolecta para media.mjs, `renderPost()` las emite como `<picture>` y llms-full usa la URL del sitio
 - `src/lib/llms.ts` — genera `/llms.txt` y `/llms-full.txt` (route handlers `force-static`)
 - `src/app/[lang]/` — root layout + página por idioma; `src/app/(root)/` — `/` redirige a `/es/`
-- `src/components/` — secciones semánticas; Server Components por defecto. Único client component: `ContactForm`.
+- `src/components/` — secciones semánticas; Server Components por defecto. Único client component: `VoiceWidget` (recepcionista ElevenLabs, carga diferida; botones vía `data-voice-open`). Datos derivados (horario, FAQ resueltas, `TODO` pendientes) en `src/lib/clinic.ts`.
 
 ## Reglas
 - Nada de features que requieran servidor (Server Actions, cookies, headers, rewrites, `next/image` con loader por defecto).

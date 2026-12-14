@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { SiteContent } from "@/content";
-import { Logo } from "./Logo";
-import { localeTags, locales, routePath as pathOf, type Locale, type RouteId } from "@/config/site.config";
+import { localeTags, locales, routePath as pathOf, siteConfig, whatsappHref, type Locale, type RouteId } from "@/config/site.config";
+import { Icon } from "./Icon";
+import { MenuCloser } from "./MenuCloser";
+import { btnBook } from "./ui";
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -13,57 +15,77 @@ interface SiteHeaderProps {
 }
 
 export function SiteHeader({ locale, content, current = "home", switchHref }: SiteHeaderProps) {
+  const { nav } = content;
   const other = locales.find((l) => l !== locale) ?? locale;
   const home = current === "home" ? "" : pathOf("home", locale);
   const links = [
-    { href: `${home}#servicios`, label: content.nav.services },
-    { href: `${home}#metodo`, label: content.nav.method },
-    { href: `${home}#faq`, label: content.nav.faq },
-    { href: pathOf("about", locale), label: content.nav.about, active: current === "about" },
-    { href: pathOf("blog", locale), label: content.nav.blog, active: current === "blog" },
+    { href: `${home}#servicios`, label: nav.services },
+    { href: `${home}#doctores`, label: nav.doctors },
+    { href: `${home}#recepcionista`, label: nav.receptionist },
+    { href: `${home}#opiniones`, label: nav.reviews },
+    { href: `${home}#faq`, label: nav.faq },
+    { href: `${home}#contacto`, label: nav.contact },
   ];
+  const book = (
+    <a href={whatsappHref(locale)} target="_blank" rel="noopener" className={`${btnBook} px-4 py-2 text-sm`}>
+      <Icon name="calendar" />
+      {nav.book}
+    </a>
+  );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-surface/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-card/90 backdrop-blur">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-brand focus:px-3 focus:py-2 focus:text-brand-ink"
       >
-        {content.nav.skipToContent}
+        {nav.skipToContent}
       </a>
-      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <Link href={`/${locale}/`} className="text-lg">
-          <Logo variant="full" />
+      <nav aria-label={nav.mainLabel} className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+        <Link href={`/${locale}/`} className="font-display text-lg font-extrabold leading-tight tracking-tight text-ink-strong">
+          <span className="lg:hidden">{siteConfig.shortName}</span>
+          <span className="hidden lg:inline">{siteConfig.name}</span>
         </Link>
-        <ul className="hidden items-center gap-6 text-sm text-ink-muted md:flex">
+        <ul className="hidden items-center gap-5 text-sm font-medium text-ink-muted xl:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
-                aria-current={link.active ? "page" : undefined}
-                className="transition-colors hover:text-ink aria-[current=page]:text-ink"
-              >
+              <a href={link.href} className="transition-colors hover:text-brand-hover">
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <Link
             href={switchHref ?? pathOf(current, other)}
             hrefLang={localeTags[other].hreflang}
             lang={other}
-            aria-label={`${content.nav.switchLanguage}: ${localeTags[other].label}`}
-            className="rounded-md border border-line px-2.5 py-1.5 text-xs font-semibold uppercase text-ink-muted transition-colors hover:text-ink"
+            aria-label={`${nav.switchLanguage}: ${localeTags[other].label}`}
+            className="rounded-full border border-line px-2.5 py-1.5 text-xs font-semibold uppercase text-ink-muted transition-colors hover:text-ink-strong"
           >
             {other}
           </Link>
-          <a
-            href={`${home}#contacto`}
-            className="rounded-md bg-brand px-3.5 py-2 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-700"
-          >
-            {content.nav.contact}
-          </a>
+          <span className="hidden sm:inline-flex">{book}</span>
+          {/* Menú móvil: <details> nativo; MenuCloser lo cierra al elegir una sección. */}
+          <details data-menu="" className="group xl:hidden">
+            <summary className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-line text-ink-strong">
+              <Icon name="menu" />
+              <span className="sr-only">{nav.menu}</span>
+            </summary>
+            <div className="absolute inset-x-0 top-full border-b border-line bg-card px-5 pb-5 shadow-soft">
+              <ul className="flex flex-col divide-y divide-line text-base font-medium text-ink-strong">
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} className="block py-3 hover:text-brand-hover">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-3 sm:hidden">{book}</div>
+            </div>
+          </details>
+          <MenuCloser />
         </div>
       </nav>
     </header>

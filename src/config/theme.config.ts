@@ -1,64 +1,73 @@
 /**
  * Tokens de diseño. Se inyectan como variables CSS en <html> y Tailwind los
- * consume vía `@theme inline` en globals.css (bg-surface, text-ink, bg-brand-100…).
+ * consume vía `@theme inline` en globals.css (bg-surface, text-ink, bg-brand…).
  *
- * Para el Sitio B basta con cambiar estos valores (p.ej. verde/azul médico).
- * Paleta generada en OKLCH (tono 38, terracota); contrastes verificados (WCAG AA):
- * blanco/brand 5.19 · accent/surfaceRaised 6.40 · inkMuted/surfaceRaised 6.07 ·
- * positive/surfaceRaised 5.03 · negative/surfaceRaised 5.76.
+ * Paleta del consultorio (teal + azul marino, acento cálido solo para agendar).
+ * Contrastes verificados (WCAG AA): blanco/brand 5.01 · blanco/brandHover 7.58 ·
+ * inkStrong/accent 5.88 (el texto sobre accent SIEMPRE es inkStrong; blanco no pasa) ·
+ * brand/surface 4.78 · inkMuted/surface 5.08 · inkMuted/card 5.33 · blanco/inkStrong 11.90 ·
+ * accent/inkStrong 5.88.
  */
 
-/** Escala de marca 50–950: oklch(L C 38). */
+/** Escala de marca 50–950 alrededor de #0E7C7B (600). */
 const brandScale = {
-  50: "#fff4f0",
-  100: "#ffe4db",
-  200: "#ffcbbb",
-  300: "#faaa92",
-  400: "#e98667",
-  500: "#d66643",
-  600: "#b84a27",
-  700: "#953a1c",
-  800: "#702e19",
-  900: "#522314",
-  950: "#30130a",
+  50: "#eef8f8",
+  100: "#e6f4f3",
+  200: "#bfe5e3",
+  300: "#9fe0de",
+  400: "#4fb3b1",
+  500: "#1f9493",
+  600: "#0e7c7b",
+  700: "#0a5e5d",
+  800: "#0b4a4a",
+  900: "#0c3d3d",
+  950: "#042424",
 } as const;
 
 export const themeConfig = {
   colors: {
-    /** Fondo general (blanco hueso cálido) */
-    surface: "#fdfaf4",
-    /** Fondo de tarjetas / secciones alternas */
-    surfaceRaised: "#f6f0e8",
-    /** Bordes sutiles */
-    line: "#e0d8cc",
+    /** Fondo general */
+    surface: "#f7fafa",
+    /** Fondo de secciones alternas */
+    surfaceRaised: "#eef5f5",
+    /** Tarjetas */
+    card: "#ffffff",
+    /** Bordes de tarjetas */
+    line: "#e2ecec",
     /** Texto principal */
-    ink: "#231b16",
-    /** Texto secundario (AA sobre surface y surfaceRaised) */
-    inkMuted: "#645850",
-    /** Color de marca, solo CTAs (blanco encima ≥ 4.5:1) */
+    ink: "#1c2b33",
+    /** Texto secundario (AA sobre surface y card) */
+    inkMuted: "#5a6e78",
+    /** Títulos, header/footer y banda de la recepcionista */
+    inkStrong: "#123b4f",
+    /** Botones primarios y enlaces (blanco encima ≥ 4.5:1) */
     brand: brandScale[600],
+    /** Hover de `brand` */
+    brandHover: brandScale[700],
     /** Texto sobre `brand` */
     brandInk: "#ffffff",
-    /** Acento como texto/ícono (AA sobre fondos claros) */
-    accent: brandScale[700],
-    /** Estados "malos" en la matriz comparativa */
+    /** Acento cálido: SOLO CTAs de agendar y estrellas (texto encima: inkStrong) */
+    accent: "#f2a65a",
+    /** Hover del acento */
+    accentHover: "#e8913a",
+    /** Texto sobre `accent` */
+    accentInk: "#123b4f",
+    /** Estados (manual de marca) */
     negative: "#b02b27",
-    /** Estados "buenos" en la matriz comparativa */
     positive: "#1e7546",
   },
   brandScale,
   /**
-   * Escala tipográfica fluida (base 1rem, razón ~1.25 en móvil → ~1.333 en escritorio).
-   * Se expone como `text-display` (h1), `text-heading` (h2) y `text-lead`.
+   * Escala tipográfica fluida. Se expone como `text-display` (h1), `text-heading` (h2) y `text-lead`.
    */
   typeScale: {
-    display: { size: "clamp(2.5rem, 1.75rem + 3.75vw, 4.5rem)", lineHeight: "1.05" },
-    heading: { size: "clamp(1.95rem, 1.6rem + 1.6vw, 2.75rem)", lineHeight: "1.15" },
+    display: { size: "clamp(2.375rem, 1.7rem + 3.4vw, 4rem)", lineHeight: "1.08" },
+    heading: { size: "clamp(1.875rem, 1.55rem + 1.6vw, 2.625rem)", lineHeight: "1.15" },
     lead: { size: "clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem)", lineHeight: "1.6" },
   },
-  radius: "0.875rem",
+  radius: "1.25rem",
   /** Color de la barra del navegador móvil */
-  themeColor: "#fdfaf4",
+  themeColor: "#123b4f",
 } as const;
 
 const toKebab = (s: string) => s.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);

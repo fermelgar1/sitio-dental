@@ -23,24 +23,43 @@ export const faqSchema = z
   })
   .meta({ title: "Pregunta frecuente" });
 
-export const servicePackageSchema = z
+/** Iconos disponibles para servicios (ver `components/Icon.tsx`). */
+export const serviceIcons = ["sparkles", "smile", "tooth", "sun", "shield-check", "heart"] as const;
+
+export const serviceSchema = z
   .object({
     id: z
       .string()
       .regex(/^[a-z0-9-]+$/)
-      .meta({ title: "ID", description: "Slug estable (kebab-case); ancla y @id en JSON-LD." }),
+      .meta({ title: "ID", description: "Slug estable (kebab-case); @id en JSON-LD." }),
     name: text("Nombre"),
-    billing: text("Cobro", '"Pago único" / "Mensual"'),
-    price: text("Precio (texto visible)"),
-    priceFrom: z.number().nonnegative().meta({ title: "Precio desde", description: "Mínimo numérico para Offer en JSON-LD." }),
-    priceTo: z.number().nonnegative().meta({ title: "Precio hasta" }),
-    currency: z.enum(["MXN", "USD"]).meta({ title: "Moneda" }),
-    description: longText("Descripción"),
-    deliverables: list("Entregables"),
-    featured: z.boolean().optional().meta({ title: "Destacado" }),
+    description: text("Descripción (una línea)"),
+    price: text("Precio desde", 'Solo el monto, p. ej. "$500". "TODO" = se muestra "$___" y no va al JSON-LD.'),
+    icon: z.enum(serviceIcons).meta({ title: "Icono" }),
+    featured: z.boolean().optional().meta({ title: "Destacado", description: "La especialidad del consultorio." }),
   })
-  .refine((p) => p.priceTo >= p.priceFrom, { message: "priceTo debe ser ≥ priceFrom", path: ["priceTo"] })
-  .meta({ title: "Paquete" });
+  .meta({ title: "Servicio" });
+
+export const doctorContentSchema = z
+  .object({
+    id: z
+      .string()
+      .regex(/^[a-z0-9-]+$/)
+      .meta({ title: "ID", description: "Debe coincidir con un doctor de site.config.ts (nombre, cédula, IG, WhatsApp)." }),
+    role: text("Especialidad / rol"),
+    bio: longText("Descripción breve"),
+    credentials: list("Credenciales"),
+    photo: image("Foto", "Opcional. Retrato; si falta se muestran sus iniciales.").optional(),
+  })
+  .meta({ title: "Doctor" });
+
+export const reviewSchema = z
+  .object({
+    author: text("Autor"),
+    text: longText("Reseña", '"TODO" = placeholder, no se publica en JSON-LD/llms.'),
+    rating: z.number().int().min(1).max(5).meta({ title: "Estrellas" }),
+  })
+  .meta({ title: "Reseña" });
 
 export const siteContentSchema = z
   .object({
@@ -55,55 +74,74 @@ export const siteContentSchema = z
     nav: z
       .object({
         services: text("Servicios"),
-        method: text("Método"),
+        doctors: text("Doctores"),
+        receptionist: text("Recepcionista virtual"),
+        reviews: text("Opiniones"),
         faq: text("Preguntas"),
         contact: text("Contacto"),
-        about: text("Sobre mí"),
-        blog: text("Blog"),
+        book: text("Botón agendar"),
+        whatsapp: text("Etiqueta WhatsApp (barra superior)"),
+        menu: text("Menú (móvil)"),
         skipToContent: text("Saltar al contenido"),
         switchLanguage: text("Cambiar idioma"),
+        mainLabel: text("Nombre accesible del menú principal"),
       })
       .meta({ title: "Navegación" }),
     hero: z
       .object({
-        badge: text("Antetítulo"),
+        eyebrow: text("Antetítulo"),
         title: text("Título (h1)"),
         subtitle: longText("Subtítulo"),
-        primaryCta: text("CTA principal"),
-        secondaryCta: text("CTA secundario"),
-        image: image("Imagen", "Opcional. Se muestra bajo los CTA (imagen principal, LCP).").optional(),
+        whatsappCta: text("CTA WhatsApp"),
+        voiceCta: text("CTA recepcionista"),
+        ratingLabel: text("Confianza: rating", "Placeholders: {rating}, {count}."),
+        specialty: text("Confianza: especialidad"),
+        doctorsLabel: text("Confianza: doctores"),
+        receptionistTitle: text("Tarjeta recepcionista: título"),
+        receptionistBody: longText("Tarjeta recepcionista: texto"),
+        receptionistStatus: text("Tarjeta recepcionista: estado"),
+        receptionistCta: text("Tarjeta recepcionista: botón"),
       })
       .meta({ title: "Hero" }),
-    problem: z
-      .object({
-        title: text("Título"),
-        intro: longText("Intro"),
-        traditionalTitle: text("Título columna tradicional"),
-        traditional: list("Puntos tradicional"),
-        omnichannelTitle: text("Título columna omnicanal"),
-        omnichannel: list("Puntos omnicanal"),
-      })
-      .meta({ title: "Problema vs solución" }),
-    authority: z
-      .object({
-        title: text("Título"),
-        intro: longText("Intro"),
-        highlights: list(
-          "Destacados",
-          z.object({ title: text("Título"), body: longText("Texto") }).meta({ title: "Destacado" }),
-        ),
-        caseStudyTitle: text("Título caso de estudio"),
-        caseStudyPending: longText("Caso de estudio (pendiente)"),
-      })
-      .meta({ title: "Autoridad y experiencia" }),
     services: z
       .object({
         title: text("Título"),
         intro: longText("Intro"),
-        cta: text("CTA"),
-        packages: list("Paquetes", servicePackageSchema),
+        fromLabel: text('Prefijo de precio ("desde")'),
+        featuredLabel: text("Etiqueta de destacado"),
+        items: list("Servicios", serviceSchema),
       })
       .meta({ title: "Servicios" }),
+    doctors: z
+      .object({
+        title: text("Título"),
+        intro: longText("Intro"),
+        licenseLabel: text("Etiqueta cédula"),
+        instagramCta: text("Botón Instagram"),
+        whatsappCta: text("Botón WhatsApp"),
+        items: list("Doctores", doctorContentSchema),
+      })
+      .meta({ title: "Doctores" }),
+    receptionist: z
+      .object({
+        eyebrow: text("Antetítulo"),
+        title: text("Título"),
+        intro: longText("Intro"),
+        points: list("Puntos"),
+        cta: text("Botón hablar"),
+        note: longText("Nota", "Aviso bajo el botón (p. ej. permiso de micrófono)."),
+      })
+      .meta({ title: "Recepcionista virtual" }),
+    reviews: z
+      .object({
+        title: text("Título"),
+        intro: longText("Intro"),
+        summary: text("Resumen", "Placeholders: {rating}, {count}."),
+        seeAll: text("Ver en Google"),
+        starsLabel: text("Texto accesible de estrellas", "Placeholder: {rating}."),
+        items: list("Reseñas", reviewSchema),
+      })
+      .meta({ title: "Opiniones" }),
     faq: z
       .object({
         title: text("Título"),
@@ -114,51 +152,26 @@ export const siteContentSchema = z
       .object({
         title: text("Título"),
         intro: longText("Intro"),
-        nameLabel: text("Etiqueta nombre"),
-        businessLabel: text("Etiqueta negocio"),
-        websiteLabel: text("Etiqueta sitio web"),
-        websitePlaceholder: text("Placeholder sitio web"),
-        submit: text("Botón enviar (WhatsApp)"),
-        submitEmail: text("Botón enviar (correo)", "Cuando no hay WhatsApp configurado."),
-        emailDirect: text("Texto previo al email", "Cuando no hay WhatsApp configurado."),
-        whatsappFallback: text("Fallback WhatsApp"),
-        emailFallback: text("Fallback correo"),
-        messageTemplate: longText("Plantilla de mensaje", "Placeholders: {name}, {business}, {website}."),
-        websiteSuffix: text("Sufijo sitio web"),
+        addressLabel: text("Etiqueta dirección"),
+        hoursLabel: text("Etiqueta horario"),
+        closed: text("Cerrado"),
+        through: text('Conector de rango de días ("a")'),
+        whatsappLabel: text("Etiqueta WhatsApp"),
+        instagramLabel: text("Etiqueta Instagram"),
+        cta: text("Botón agendar"),
+        mapCta: text("Abrir mapa"),
       })
-      .meta({ title: "Contacto" }),
-    footer: z.object({ rights: text("Derechos") }).meta({ title: "Pie de página" }),
-    about: z
+      .meta({ title: "Contacto / Visítanos" }),
+    footer: z
       .object({
-        metaTitle: text("Título SEO", "Con el nombre primero."),
-        metaDescription: longText("Meta descripción"),
-        eyebrow: text("Antetítulo", "Va sobre el h1 (el h1 es el nombre)."),
-        lead: longText("Intro", "Primera persona; también Person.description y llms.txt."),
-        photo: image("Foto", "Opcional. Retrato cuadrado; también og:image de la página.").optional(),
-        bioTitle: text("Título bio"),
-        bio: list("Bio (párrafos)", longText("Párrafo")),
-        hobbiesTitle: text("Título hobbies"),
-        hobbies: list("Hobbies"),
-        experienceTitle: text("Título experiencia"),
-        experience: list(
-          "Experiencia",
-          z
-            .object({
-              period: text("Periodo"),
-              role: text("Rol"),
-              org: text("Organización"),
-              body: longText("Descripción"),
-            })
-            .meta({ title: "Puesto" }),
-        ),
-        capabilitiesTitle: text("Título capacidades"),
-        capabilities: list("Capacidades"),
-        locationTitle: text("Título ubicación"),
-        location: text("Ubicación"),
-        elsewhereTitle: text("Título redes"),
-        cta: text("CTA"),
+        rights: text("Derechos"),
+        responsible: text("Responsable sanitario", "Antecede al nombre del doctor responsable."),
+        licenseLabel: text("Etiqueta cédula"),
+        cofeprisLabel: text("Etiqueta COFEPRIS"),
+        privacy: text("Aviso de privacidad"),
+        blog: text("Enlace al blog"),
       })
-      .meta({ title: "Sobre mí", description: "Página /sobre-mi (/about): entidad Person." }),
+      .meta({ title: "Pie de página" }),
     blog: z
       .object({
         metaTitle: text("Título SEO"),
@@ -216,4 +229,6 @@ export const siteContentSchema = z
 
 export type SiteContent = z.infer<typeof siteContentSchema>;
 export type Faq = z.infer<typeof faqSchema>;
-export type ServicePackage = z.infer<typeof servicePackageSchema>;
+export type Service = z.infer<typeof serviceSchema>;
+export type DoctorContent = z.infer<typeof doctorContentSchema>;
+export type Review = z.infer<typeof reviewSchema>;
