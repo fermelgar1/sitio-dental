@@ -53,7 +53,7 @@ export function ManageBooking(props: BookingProps) {
       const updated =
         action === "cancel"
           ? await api.cancel(link.id, { token: link.token, turnstile_token: token })
-          : await api.reschedule(link.id, { token: link.token, date: slot!.date, time: slot!.time, turnstile_token: token });
+          : await api.reschedule(link.id, { token: link.token, date: slot!.date, time: slot!.time, dentist_id: slot!.dentist_id ?? appointment?.dentist_id ?? null, turnstile_token: token });
       setAppointment(updated);
       setNotice(action === "cancel" ? m.cancelled : m.rescheduled);
       setMode("view");
@@ -123,7 +123,7 @@ export function ManageBooking(props: BookingProps) {
           )}
           {(mode === "cancel" || slot) && (
             <>
-              <Turnstile key={turnstileKey} siteKey={props.turnstileSiteKey} lang={props.lang} onToken={setToken} />
+              <Turnstile key={turnstileKey} siteKey={props.turnstileSiteKey} lang={props.lang} onToken={setToken} onError={() => setError("verification")} />
               <div className="flex flex-wrap gap-3">
                 <button type="button" disabled={sending} className={submitClass} onClick={() => run(mode)}>
                   {mode === "cancel" ? m.confirmCancel : m.rescheduleSubmit}

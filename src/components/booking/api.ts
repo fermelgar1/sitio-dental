@@ -7,7 +7,7 @@
  *   → `{ ok, appointment, manage_token }` (source=web)
  * - `GET  /appointments/{id}?token=` → `{ ok, appointment }`
  * - `POST /appointments/{id}/cancel` `{ token, turnstile_token }` → `{ ok, appointment }`
- * - `POST /appointments/{id}/reschedule` `{ token, date, time, turnstile_token }` → `{ ok, appointment }`
+ * - `POST /appointments/{id}/reschedule` `{ token, date, time, dentist_id?, turnstile_token }` → `{ ok, appointment }`
  * - Error: `{ ok: false, error: { code, message, retryable } }`. Los mensajes del backend están
  *   pensados para la voz (en español); aquí se muestran textos propios según el estado HTTP.
  *
@@ -53,10 +53,11 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
     res = await fetch(url, {
       ...init,
       headers: init?.body ? { "Content-Type": "application/json" } : undefined,
-      signal: init?.signal ?? AbortSignal.timeout(15_000),
+      signal: init?.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000),
     });
   } catch (error) {
-    if (error instanceof DOMException && error.name === "AbortError") throw error;
+    // Cancelada por quien llama (cambio de día): se propaga; el timeout cuenta como falla de red.
+    if (init?.signal?.aborted) throw error;
     throw new BookingError("network");
   }
   const data = (await res.json().catch(() => null)) as ({ ok?: boolean } & T) | null;
@@ -91,7 +92,7 @@ export function bookingApi(base: string) {
     cancel(id: string, body: { token: string; turnstile_token: string }) {
       return post<{ appointment: Appointment }>(`${base}/appointments/${encodeURIComponent(id)}/cancel`, body).then((r) => r.appointment);
     },
-    reschedule(id: string, body: { token: string; date: string; time: string; turnstile_token: string }) {
+    reschedule(id: string, body: { token: string; date: string; time: string; dentist_id: string | null; turnstile_token: string }) {
       return post<{ appointment: Appointment }>(`${base}/appointments/${encodeURIComponent(id)}/reschedule`, body).then(
         (r) => r.appointment,
       );

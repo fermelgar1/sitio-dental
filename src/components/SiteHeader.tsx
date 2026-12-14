@@ -16,6 +16,9 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ locale, content, current = "home", switchHref }: SiteHeaderProps) {
   const { nav } = content;
+  // Las páginas de agenda fijan una CSP por <meta> que dura todo el documento: salir de ellas con
+  // recarga completa (sin navegación suave de next/link) para no bloquear el widget de voz de la home.
+  const NavLink = current === "booking" ? "a" : Link;
   const other = locales.find((l) => l !== locale) ?? locale;
   const home = current === "home" ? "" : pathOf("home", locale);
   const links = [
@@ -42,10 +45,10 @@ export function SiteHeader({ locale, content, current = "home", switchHref }: Si
         {nav.skipToContent}
       </a>
       <nav aria-label={nav.mainLabel} className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <Link href={`/${locale}/`} className="font-display text-lg font-extrabold leading-tight tracking-tight text-ink-strong">
+        <NavLink href={`/${locale}/`} className="font-display text-lg font-extrabold leading-tight tracking-tight text-ink-strong">
           <span className="lg:hidden">{siteConfig.shortName}</span>
           <span className="hidden lg:inline">{siteConfig.name}</span>
-        </Link>
+        </NavLink>
         <ul className="hidden items-center gap-5 text-sm font-medium text-ink-muted xl:flex">
           {links.map((link) => (
             <li key={link.href}>
@@ -56,7 +59,7 @@ export function SiteHeader({ locale, content, current = "home", switchHref }: Si
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <Link
+          <NavLink
             href={switchHref ?? pathOf(current, other)}
             hrefLang={localeTags[other].hreflang}
             lang={other}
@@ -64,7 +67,7 @@ export function SiteHeader({ locale, content, current = "home", switchHref }: Si
             className="rounded-full border border-line px-2.5 py-1.5 text-xs font-semibold uppercase text-ink-muted transition-colors hover:text-ink-strong"
           >
             {other}
-          </Link>
+          </NavLink>
           <span className="hidden sm:inline-flex">{book}</span>
           {/* Menú móvil: <details> nativo; MenuCloser lo cierra al elegir una sección. */}
           <details data-menu="" className="group xl:hidden">

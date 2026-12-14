@@ -134,7 +134,7 @@ export function BookingWidget(props: BookingProps) {
               required
               inputMode="tel"
               autoComplete="tel"
-              pattern="[\d\s()+\-]{10,20}"
+              pattern="[\d\s\(\)\+\-]{10,20}"
               aria-describedby="phone-hint"
               className={field}
             />
@@ -142,7 +142,7 @@ export function BookingWidget(props: BookingProps) {
               {t.phoneHint}
             </span>
           </label>
-          <Turnstile key={turnstileKey} siteKey={props.turnstileSiteKey} lang={props.lang} onToken={setToken} />
+          <Turnstile key={turnstileKey} siteKey={props.turnstileSiteKey} lang={props.lang} onToken={setToken} onError={() => setError("verification")} />
           <p className="text-xs text-ink-muted">{t.privacyNote}</p>
           <button type="submit" disabled={sending} className={submitClass}>
             {sending ? t.submitting : t.submit}

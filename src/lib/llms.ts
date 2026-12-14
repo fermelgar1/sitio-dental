@@ -68,7 +68,7 @@ function links() {
     const c = getContent(locale);
     lines.push(`- [Sitio Web (${locale})](${routeUrl("home", locale)}): ${c.meta.title}`);
     lines.push(`- [Blog (${locale})](${routeUrl("blog", locale)}): ${c.blog.metaDescription}`);
-    lines.push(`- [${c.booking.title} (${locale})](${routeUrl("booking", locale)}): ${c.booking.metaDescription}`);
+    if (bookingEnabled) lines.push(`- [${c.booking.title} (${locale})](${routeUrl("booking", locale)}): ${c.booking.metaDescription}`);
   }
   lines.push(`- [Versión extendida](${absoluteUrl("/llms-full.txt")}): servicios, doctores y FAQ completos en todos los idiomas`);
   return lines;

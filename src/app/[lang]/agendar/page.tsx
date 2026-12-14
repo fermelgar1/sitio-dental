@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/agendar">)
     title: booking.metaTitle,
     description: booking.metaDescription,
     alternates: { canonical: url, languages: routeAlternates("booking") },
+    ...(!bookingEnabled && { robots: { index: false, follow: true } }),
     openGraph: {
       type: "website",
       title: booking.metaTitle,

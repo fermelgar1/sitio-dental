@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { locales, postAlternates, postUrl, routeAlternates, routeUrl, siteConfig, type RouteId } from "@/config/site.config";
+import { bookingEnabled, locales, postAlternates, postUrl, routeAlternates, routeUrl, siteConfig, type RouteId } from "@/config/site.config";
 import { getPosts, postLocales } from "@/content/blog";
 
 export const dynamic = "force-static";
@@ -7,7 +7,9 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  const pages = (Object.keys(siteConfig.routes) as RouteId[]).flatMap((id) => {
+  // La agenda solo se anuncia si está configurada (si no, la página solo remite a WhatsApp).
+  const ids = (Object.keys(siteConfig.routes) as RouteId[]).filter((id) => id !== "booking" || bookingEnabled);
+  const pages = ids.flatMap((id) => {
     const route = siteConfig.routes[id];
     const languages = routeAlternates(id);
     return locales.map((locale) => ({

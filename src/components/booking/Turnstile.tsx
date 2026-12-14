@@ -20,12 +20,14 @@ function loadTurnstile() {
     const script = document.createElement("script");
     script.src = SCRIPT_SRC;
     script.async = true;
-    script.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error("turnstile")));
-    script.onerror = () => {
+    const fail = () => {
+      // Permitir reintentar al remontar (p. ej. red inestable).
       script.remove();
       loading = null;
       reject(new Error("turnstile"));
     };
+    script.onload = () => (window.turnstile ? resolve(window.turnstile) : fail());
+    script.onerror = fail;
     document.head.append(script);
   }));
 }
@@ -34,11 +36,24 @@ function loadTurnstile() {
  * Cloudflare Turnstile (anti-spam). El script se descarga solo cuando se monta.
  * Cada token sirve para un único POST: para pedir otro, remontar con un `key` nuevo.
  */
-export function Turnstile({ siteKey, lang, onToken }: { siteKey: string; lang: string; onToken: (token: string | null) => void }) {
+export function Turnstile({
+  siteKey,
+  lang,
+  onToken,
+  onError,
+}: {
+  siteKey: string;
+  lang: string;
+  onToken: (token: string | null) => void;
+  /** No cargó o el reto falló (bloqueador, red): mostrar un error accionable. */
+  onError: () => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const onTokenRef = useRef(onToken);
+  const onErrorRef = useRef(onError);
   useEffect(() => {
     onTokenRef.current = onToken;
+    onErrorRef.current = onError;
   });
 
   useEffect(() => {
@@ -52,10 +67,17 @@ export function Turnstile({ siteKey, lang, onToken }: { siteKey: string; lang: s
           language: lang,
           callback: (token: string) => onTokenRef.current(token),
           "expired-callback": () => onTokenRef.current(null),
-          "error-callback": () => onTokenRef.current(null),
+          "error-callback": () => {
+            onTokenRef.current(null);
+            onErrorRef.current();
+          },
         });
       })
-      .catch(() => onTokenRef.current(null));
+      .catch(() => {
+        if (cancelled) return;
+        onTokenRef.current(null);
+        onErrorRef.current();
+      });
     return () => {
       cancelled = true;
       onTokenRef.current(null);

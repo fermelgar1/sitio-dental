@@ -41,6 +41,8 @@ export const booking = {
   /** Site key de Turnstile. TODO: crearla en Cloudflare para el dominio del sitio. */
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "",
 };
+if (booking.apiUrl && !/^https?:\/\//.test(booking.apiUrl))
+  throw new Error(`NEXT_PUBLIC_BOOKING_API_URL debe ser una URL absoluta (https://…): "${booking.apiUrl}"`);
 export const bookingEnabled = Boolean(booking.apiUrl && booking.turnstileSiteKey);
 
 export { weekdays, type Weekday } from "@/content/schema";

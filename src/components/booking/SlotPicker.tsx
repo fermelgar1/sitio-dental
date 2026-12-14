@@ -86,7 +86,9 @@ export function SlotPicker({
       .availability({ serviceId, dentistId, date: day }, controller.signal)
       .then((found) => {
         // Con "cualquier dentista" puede repetirse la hora: se queda el primer dentista libre.
-        setResult({ key, slots: [...new Map(found.map((s) => [s.time, s])).values()] });
+        const byTime = new Map<string, Slot>();
+        for (const s of found) if (!byTime.has(s.time)) byTime.set(s.time, s);
+        setResult({ key, slots: [...byTime.values()] });
       })
       .catch((error) => {
         if (controller.signal.aborted) return;
