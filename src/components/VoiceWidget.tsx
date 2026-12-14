@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 
-const SCRIPT_SRC = "https://unpkg.com/@elevenlabs/convai-widget-embed";
+/** Versión fijada: una nueva versión del widget no entra a producción sin revisarla (el clic en su shadow root depende de su markup). */
+const SCRIPT_SRC = "https://unpkg.com/@elevenlabs/convai-widget-embed@0.33.1";
 const TAG = "elevenlabs-convai";
 /** Primera interacción real del usuario: hasta entonces no se descarga nada (Lighthouse no interactúa). */
 const FIRST_INTERACTION = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
@@ -29,7 +30,13 @@ export function VoiceWidget({ agentId }: { agentId: string }) {
         script.src = SCRIPT_SRC;
         script.async = true;
         script.onload = () => resolve();
-        script.onerror = () => reject(new Error("No se pudo cargar el widget de ElevenLabs"));
+        script.onerror = () => {
+          // Permitir reintentar en el siguiente clic (p. ej. red inestable).
+          widget.remove();
+          script.remove();
+          loading = null;
+          reject(new Error("No se pudo cargar el widget de ElevenLabs"));
+        };
         document.body.append(script);
       }));
 
@@ -49,6 +56,7 @@ export function VoiceWidget({ agentId }: { agentId: string }) {
         if (button) return button.click();
         await new Promise((r) => setTimeout(r, 100));
       }
+      throw new Error("El widget no expuso su botón");
     };
 
     const onClick = (event: MouseEvent) => {

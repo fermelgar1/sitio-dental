@@ -169,6 +169,7 @@ export const siteContentSchema = z
         licenseLabel: text("Etiqueta cédula"),
         cofeprisLabel: text("Etiqueta COFEPRIS"),
         privacy: text("Aviso de privacidad"),
+        blog: text("Enlace al blog"),
       })
       .meta({ title: "Pie de página" }),
     blog: z

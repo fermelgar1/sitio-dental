@@ -23,7 +23,7 @@ export function HeroSection({ locale, content }: { locale: Locale; content: Site
             {hero.title}
           </h1>
           <p className="mt-6 max-w-xl text-lead text-pretty text-ink-muted">{hero.subtitle}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap [&>a]:whitespace-nowrap">
             <a href={whatsappHref(locale)} target="_blank" rel="noopener" className={btnBook}>
               <Icon name="message-circle" />
               {hero.whatsappCta}

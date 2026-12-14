@@ -45,11 +45,13 @@ export function DoctorsSection({ locale, content }: { locale: Locale; content: S
               )}
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={instagramUrl(doctor.instagram)} target="_blank" rel="noopener" className={`${btnOutline} px-4 py-2.5 text-sm`}>
-                <Icon name="instagram" />
-                {doctors.instagramCta}
-                <span className="sr-only">: {doctor.name}</span>
-              </a>
+              {doctor.instagram && (
+                <a href={instagramUrl(doctor.instagram)} target="_blank" rel="noopener" className={`${btnOutline} px-4 py-2.5 text-sm`}>
+                  <Icon name="instagram" />
+                  {doctors.instagramCta}
+                  <span className="sr-only">: {doctor.name}</span>
+                </a>
+              )}
               <a
                 href={doctorWhatsappHref(doctor, locale)}
                 target="_blank"

@@ -45,7 +45,7 @@ function essentials() {
     "**Doctores**",
     "",
     ...doctorsWithContent(content).map(
-      (d) => `- ${d.name}: ${d.role}. ${d.credentials.join(", ")}${d.license ? `. Céd. Prof. ${d.license}` : ""}. Instagram: ${instagramUrl(d.instagram)}`,
+      (d) => `- ${d.name}: ${d.role}. ${d.credentials.join(", ")}${d.license ? `. Céd. Prof. ${d.license}` : ""}. ${d.instagram ? `Instagram: ${instagramUrl(d.instagram)}` : ""}`,
     ),
   ];
 }

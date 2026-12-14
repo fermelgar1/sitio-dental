@@ -1,6 +1,6 @@
 import type { SiteContent } from "@/content";
 import { siteConfig, type Locale } from "@/config/site.config";
-import { fill, formatRating } from "@/lib/clinic";
+import { fill, formatRating, isPending } from "@/lib/clinic";
 import { Icon } from "./Icon";
 import { Section } from "./Section";
 import { card } from "./ui";
@@ -19,6 +19,8 @@ export function ReviewsSection({ locale, content }: { locale: Locale; content: S
   const { reviews } = content;
   const rating = formatRating(locale);
   const { count, url, value } = siteConfig.rating;
+  // Las reseñas placeholder (TODO) no se publican; queda el resumen real de Google.
+  const items = reviews.items.filter((r) => !isPending(r.author) && !isPending(r.text));
   return (
     <Section id="opiniones" title={reviews.title} intro={reviews.intro}>
       <div className="mb-10 flex flex-col items-center gap-2 text-center">
@@ -31,8 +33,9 @@ export function ReviewsSection({ locale, content }: { locale: Locale; content: S
           </a>
         )}
       </div>
+      {items.length > 0 && (
       <ul className="grid gap-5 md:grid-cols-3">
-        {reviews.items.map((review, i) => (
+        {items.map((review, i) => (
           <li key={i} className={card}>
             <figure className="flex h-full flex-col p-7">
               <Stars value={review.rating} label={fill(reviews.starsLabel, { rating: review.rating })} />
@@ -42,6 +45,7 @@ export function ReviewsSection({ locale, content }: { locale: Locale; content: S
           </li>
         ))}
       </ul>
+      )}
     </Section>
   );
 }

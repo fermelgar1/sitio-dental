@@ -38,8 +38,11 @@ function sameAs() {
 
 /** "$1,200" → 1200; null si no es un monto. */
 function parsePrice(price: string) {
-  const n = Number(price.replace(/[^\d.]/g, ""));
-  return price.trim() && !isPending(price) && Number.isFinite(n) && n > 0 ? n : null;
+  if (isPending(price)) return null;
+  // Solo el primer monto ("$500 - $800" → 500); comas como separador de miles.
+  const match = price.match(/\d[\d,]*(\.\d+)?/);
+  const n = match ? Number(match[0].replace(/,/g, "")) : NaN;
+  return Number.isFinite(n) && n > 0 ? n : null;
 }
 
 function buildDoctors(content: SiteContent): JsonLd[] {
@@ -58,7 +61,7 @@ function buildDoctors(content: SiteContent): JsonLd[] {
       },
     }),
     worksFor: { "@id": ids.business },
-    sameAs: [instagramUrl(doctor.instagram)],
+    ...(doctor.instagram && { sameAs: [instagramUrl(doctor.instagram)] }),
   }));
 }
 

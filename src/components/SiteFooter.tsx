@@ -1,8 +1,8 @@
 import type { SiteContent } from "@/content";
-import { fullAddress, responsibleDoctor, siteConfig, type Locale } from "@/config/site.config";
+import { fullAddress, responsibleDoctor, routePath, siteConfig, type Locale } from "@/config/site.config";
 
 /** Footer con los datos sanitarios del responsable (cédula + COFEPRIS: requisito de publicidad en salud). */
-export function SiteFooter({ content }: { content: SiteContent; locale?: Locale }) {
+export function SiteFooter({ content, locale }: { content: SiteContent; locale: Locale }) {
   const { footer } = content;
   const doctor = responsibleDoctor();
   return (
@@ -33,6 +33,10 @@ export function SiteFooter({ content }: { content: SiteContent; locale?: Locale 
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. {footer.rights}
           </p>
+          <div className="flex gap-5">
+          <a href={routePath("blog", locale)} className="font-semibold text-white underline-offset-4 hover:underline">
+            {footer.blog}
+          </a>
           {siteConfig.privacyUrl ? (
             <a href={siteConfig.privacyUrl} className="font-semibold text-white underline-offset-4 hover:underline">
               {footer.privacy}
@@ -40,6 +44,7 @@ export function SiteFooter({ content }: { content: SiteContent; locale?: Locale 
           ) : (
             <span>{footer.privacy}</span>
           )}
+          </div>
         </div>
       </div>
     </footer>

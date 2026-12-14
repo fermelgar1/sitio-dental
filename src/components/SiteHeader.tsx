@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { SiteContent } from "@/content";
 import { localeTags, locales, routePath as pathOf, siteConfig, whatsappHref, type Locale, type RouteId } from "@/config/site.config";
 import { Icon } from "./Icon";
+import { MenuCloser } from "./MenuCloser";
 import { btnBook } from "./ui";
 
 interface SiteHeaderProps {
@@ -65,8 +66,8 @@ export function SiteHeader({ locale, content, current = "home", switchHref }: Si
             {other}
           </Link>
           <span className="hidden sm:inline-flex">{book}</span>
-          {/* Menú móvil sin JavaScript: <details> nativo. */}
-          <details className="group xl:hidden">
+          {/* Menú móvil: <details> nativo; MenuCloser lo cierra al elegir una sección. */}
+          <details data-menu="" className="group xl:hidden">
             <summary className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-line text-ink-strong">
               <Icon name="menu" />
               <span className="sr-only">{nav.menu}</span>
@@ -84,6 +85,7 @@ export function SiteHeader({ locale, content, current = "home", switchHref }: Si
               <div className="mt-3 sm:hidden">{book}</div>
             </div>
           </details>
+          <MenuCloser />
         </div>
       </nav>
     </header>

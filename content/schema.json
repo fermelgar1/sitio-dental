@@ -758,6 +758,12 @@
           "minLength": 1,
           "title": "Aviso de privacidad",
           "widget": "input"
+        },
+        "blog": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Enlace al blog",
+          "widget": "input"
         }
       },
       "required": [
@@ -765,7 +771,8 @@
         "responsible",
         "licenseLabel",
         "cofeprisLabel",
-        "privacy"
+        "privacy",
+        "blog"
       ],
       "additionalProperties": false,
       "title": "Pie de página"
