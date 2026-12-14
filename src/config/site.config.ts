@@ -20,7 +20,7 @@ export const localeTags: Record<Locale, { hreflang: string; og: string; label: s
  * ID del agente de ElevenLabs (recepcionista virtual). Es público: nunca poner aquí una API key.
  * Mientras sea el placeholder, el widget no se carga y los botones de voz llevan a WhatsApp.
  */
-export const ELEVENLABS_AGENT_ID = "TU_AGENT_ID"; // TODO: ID real del agente (ElevenLabs → Agents)
+export const ELEVENLABS_AGENT_ID = "agent_8001m991ge2rfpgbeayyxt1nhaxd"; // "Recepcionista Dental (demo)"
 export const voiceAgentEnabled = !/^TU_/.test(ELEVENLABS_AGENT_ID);
 
 /** Día de la semana Schema.org (`openingHoursSpecification`). */
