@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { SiteContent } from "@/content";
-import { localeTags, locales, routePath as pathOf, siteConfig, whatsappHref, type Locale, type RouteId } from "@/config/site.config";
+import { bookLinkProps, localeTags, locales, routePath as pathOf, siteConfig, type Locale, type RouteId } from "@/config/site.config";
 import { Icon } from "./Icon";
 import { MenuCloser } from "./MenuCloser";
 import { btnBook } from "./ui";
@@ -27,7 +27,7 @@ export function SiteHeader({ locale, content, current = "home", switchHref }: Si
     { href: `${home}#contacto`, label: nav.contact },
   ];
   const book = (
-    <a href={whatsappHref(locale)} target="_blank" rel="noopener" className={`${btnBook} px-4 py-2 text-sm`}>
+    <a {...bookLinkProps(locale)} className={`${btnBook} px-4 py-2 text-sm`}>
       <Icon name="calendar" />
       {nav.book}
     </a>

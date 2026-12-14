@@ -29,6 +29,20 @@ export const localeTags: Record<Locale, { hreflang: string; og: string; label: s
 export const ELEVENLABS_AGENT_ID = "agent_8001m991ge2rfpgbeayyxt1nhaxd"; // "Recepcionista Dental (demo)"
 export const voiceAgentEnabled = !/^TU_/.test(ELEVENLABS_AGENT_ID);
 
+/**
+ * Agenda en línea (`/[lang]/agendar/`): API pública de citas del backend
+ * (`fermelgar1/elevenlabs-voice-agent`, router `/public/v1`) + Cloudflare Turnstile.
+ * Ambos valores son públicos (el secreto de Turnstile vive solo en el backend).
+ * Mientras falte alguno, la página muestra WhatsApp/recepcionista y los CTA "Agendar cita" van a WhatsApp.
+ */
+export const booking = {
+  /** URL base sin barra final, p. ej. https://api.ejemplo.com/public/v1. TODO: URL del backend desplegado. */
+  apiUrl: (process.env.NEXT_PUBLIC_BOOKING_API_URL || "").replace(/\/$/, ""),
+  /** Site key de Turnstile. TODO: crearla en Cloudflare para el dominio del sitio. */
+  turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "",
+};
+export const bookingEnabled = Boolean(booking.apiUrl && booking.turnstileSiteKey);
+
 export { weekdays, type Weekday } from "@/content/schema";
 
 export interface Doctor {
@@ -136,6 +150,8 @@ export const siteConfig = {
     home: { path: { es: "", en: "" }, priority: 1, changeFrequency: "monthly" },
     /** Índice del blog; las entradas (`blog/{slug}`) salen de `content/blog/` (ver `src/content/blog.ts`). */
     blog: { path: { es: "blog", en: "blog" }, priority: 0.5, changeFrequency: "weekly" },
+    /** Agenda en línea (la gestión `agendar/gestionar/` es noindex y no va aquí). */
+    booking: { path: { es: "agendar", en: "agendar" }, priority: 0.8, changeFrequency: "monthly" },
   } satisfies Record<string, Route>,
 } as const;
 
@@ -145,6 +161,16 @@ export type SiteConfig = typeof siteConfig;
 export function whatsappHref(locale: Locale) {
   const { whatsapp, whatsappMessage } = siteConfig.contact;
   return `https://wa.me/${whatsapp}?text=${encodeURIComponent(whatsappMessage[locale])}`;
+}
+
+/**
+ * Destino de los CTA "Agendar cita": la agenda en línea si está configurada; si no, WhatsApp
+ * (en pestaña nueva). Se usa como `<a {...bookLinkProps(locale)}>`.
+ */
+export function bookLinkProps(locale: Locale) {
+  return bookingEnabled
+    ? { href: routePath("booking", locale) }
+    : { href: whatsappHref(locale), target: "_blank", rel: "noopener" };
 }
 
 /** WhatsApp de un doctor (el suyo o el general). */

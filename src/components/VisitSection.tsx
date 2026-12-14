@@ -1,5 +1,5 @@
 import type { SiteContent } from "@/content";
-import { fullAddress, mapsHref, siteConfig, whatsappHref, type Locale } from "@/config/site.config";
+import { bookLinkProps, fullAddress, mapsHref, siteConfig, whatsappHref, type Locale } from "@/config/site.config";
 import { hoursLines } from "@/lib/clinic";
 import { Icon, type IconName } from "./Icon";
 import { Section } from "./Section";
@@ -54,7 +54,7 @@ export function VisitSection({ locale, content }: { locale: Locale; content: Sit
               </Row>
             )}
           </dl>
-          <a href={whatsappHref(locale)} target="_blank" rel="noopener" className={`${btnBook} mt-8 self-start`}>
+          <a {...bookLinkProps(locale)} className={`${btnBook} mt-8 self-start`}>
             <Icon name="calendar" />
             {contact.cta}
           </a>

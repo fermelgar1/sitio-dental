@@ -935,6 +935,410 @@
       "title": "Blog",
       "description": "Textos del índice /blog y de cada entrada (los artículos están en content/blog/)."
     },
+    "booking": {
+      "type": "object",
+      "properties": {
+        "metaTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título SEO",
+          "widget": "input"
+        },
+        "metaDescription": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Meta descripción",
+          "widget": "textarea"
+        },
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Antetítulo",
+          "widget": "input"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título (h1)",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "unavailable": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Agenda en línea no disponible",
+          "widget": "textarea",
+          "description": "Se muestra si la API de citas no está configurada."
+        },
+        "serviceLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Paso: servicio",
+          "widget": "input"
+        },
+        "dentistLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Paso: dentista",
+          "widget": "input"
+        },
+        "anyDentist": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Cualquier dentista",
+          "widget": "input"
+        },
+        "dayLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Paso: día",
+          "widget": "input"
+        },
+        "slotLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Paso: horario",
+          "widget": "input"
+        },
+        "contactLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Paso: tus datos",
+          "widget": "input"
+        },
+        "nameLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Nombre",
+          "widget": "input"
+        },
+        "phoneLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Teléfono",
+          "widget": "input"
+        },
+        "phoneHint": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Ayuda del teléfono",
+          "widget": "input"
+        },
+        "privacyNote": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Aviso al confirmar",
+          "widget": "textarea"
+        },
+        "submit": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Botón confirmar",
+          "widget": "input"
+        },
+        "submitting": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Confirmando…",
+          "widget": "input"
+        },
+        "loadingSlots": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Cargando horarios…",
+          "widget": "input"
+        },
+        "noSlots": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Sin horarios ese día",
+          "widget": "input"
+        },
+        "verifying": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Verificación anti-spam pendiente",
+          "widget": "input"
+        },
+        "confirmedTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Cita confirmada (título)",
+          "widget": "input"
+        },
+        "confirmedText": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Cita confirmada (texto)",
+          "widget": "textarea",
+          "description": "Placeholders: {service}, {when}, {dentist}."
+        },
+        "manageHint": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Guarda tu enlace de gestión",
+          "widget": "textarea"
+        },
+        "manageLink": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Enlace: gestionar cita",
+          "widget": "input"
+        },
+        "alternativesTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Alternativas (título)",
+          "widget": "input"
+        },
+        "alternativesText": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Alternativas (texto)",
+          "widget": "textarea"
+        },
+        "whatsappCta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Alternativa: WhatsApp",
+          "widget": "input"
+        },
+        "receptionistCta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Alternativa: recepcionista",
+          "widget": "input"
+        },
+        "errors": {
+          "type": "object",
+          "properties": {
+            "generic": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Error genérico",
+              "widget": "input"
+            },
+            "network": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Sin conexión",
+              "widget": "input"
+            },
+            "slotTaken": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Horario ocupado",
+              "widget": "input"
+            },
+            "verification": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Verificación fallida",
+              "widget": "input"
+            },
+            "rateLimited": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Demasiados intentos",
+              "widget": "input"
+            },
+            "notFound": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Cita no encontrada",
+              "widget": "input"
+            }
+          },
+          "required": [
+            "generic",
+            "network",
+            "slotTaken",
+            "verification",
+            "rateLimited",
+            "notFound"
+          ],
+          "additionalProperties": false,
+          "title": "Errores"
+        },
+        "manage": {
+          "type": "object",
+          "properties": {
+            "metaTitle": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título SEO",
+              "widget": "input"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título (h1)",
+              "widget": "input"
+            },
+            "loading": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Cargando cita…",
+              "widget": "input"
+            },
+            "invalidLink": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Enlace inválido",
+              "widget": "textarea"
+            },
+            "serviceLabel": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Servicio",
+              "widget": "input"
+            },
+            "whenLabel": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Fecha y hora",
+              "widget": "input"
+            },
+            "dentistLabel": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Dentista",
+              "widget": "input"
+            },
+            "statusLabel": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Estado",
+              "widget": "input"
+            },
+            "statusBooked": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Estado: confirmada",
+              "widget": "input"
+            },
+            "statusCancelled": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Estado: cancelada",
+              "widget": "input"
+            },
+            "cancel": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Botón cancelar",
+              "widget": "input"
+            },
+            "confirmCancel": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Confirmar cancelación",
+              "widget": "input"
+            },
+            "keep": {
+              "type": "string",
+              "minLength": 1,
+              "title": "No cancelar",
+              "widget": "input"
+            },
+            "cancelled": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Cita cancelada",
+              "widget": "input"
+            },
+            "reschedule": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Botón reagendar",
+              "widget": "input"
+            },
+            "rescheduleSubmit": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Confirmar nuevo horario",
+              "widget": "input"
+            },
+            "rescheduled": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Cita reagendada",
+              "widget": "input"
+            },
+            "bookAnother": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Agendar otra cita",
+              "widget": "input"
+            }
+          },
+          "required": [
+            "metaTitle",
+            "title",
+            "loading",
+            "invalidLink",
+            "serviceLabel",
+            "whenLabel",
+            "dentistLabel",
+            "statusLabel",
+            "statusBooked",
+            "statusCancelled",
+            "cancel",
+            "confirmCancel",
+            "keep",
+            "cancelled",
+            "reschedule",
+            "rescheduleSubmit",
+            "rescheduled",
+            "bookAnother"
+          ],
+          "additionalProperties": false,
+          "title": "Gestionar cita",
+          "description": "/[lang]/agendar/gestionar (noindex)."
+        }
+      },
+      "required": [
+        "metaTitle",
+        "metaDescription",
+        "eyebrow",
+        "title",
+        "intro",
+        "unavailable",
+        "serviceLabel",
+        "dentistLabel",
+        "anyDentist",
+        "dayLabel",
+        "slotLabel",
+        "contactLabel",
+        "nameLabel",
+        "phoneLabel",
+        "phoneHint",
+        "privacyNote",
+        "submit",
+        "submitting",
+        "loadingSlots",
+        "noSlots",
+        "verifying",
+        "confirmedTitle",
+        "confirmedText",
+        "manageHint",
+        "manageLink",
+        "alternativesTitle",
+        "alternativesText",
+        "whatsappCta",
+        "receptionistCta",
+        "errors",
+        "manage"
+      ],
+      "additionalProperties": false,
+      "title": "Agendar cita",
+      "description": "/[lang]/agendar: reserva en línea (y gestión con el enlace)."
+    },
     "brandManual": {
       "type": "object",
       "properties": {
@@ -1235,6 +1639,7 @@
     "contact",
     "footer",
     "blog",
+    "booking",
     "brandManual"
   ],
   "additionalProperties": false,

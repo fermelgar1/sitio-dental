@@ -18,6 +18,7 @@ import {
   routeUrl,
   siteConfig,
   voiceAgentEnabled,
+  bookingEnabled,
   type Locale,
 } from "@/config/site.config";
 
@@ -38,7 +39,7 @@ function essentials() {
     `- Dirección: ${fullAddress()} (${mapsHref()})`,
     `- Horario: ${hoursText(defaultLocale, content)}`,
     `- Teléfono / WhatsApp: ${contact.phoneDisplay}`,
-    `- Agendar cita: WhatsApp https://wa.me/${contact.whatsapp}${voiceAgentEnabled ? " o recepcionista virtual de voz en el sitio" : ""}`,
+    `- Agendar cita: ${bookingEnabled ? `en línea ${routeUrl("booking", defaultLocale)}, ` : ""}WhatsApp https://wa.me/${contact.whatsapp}${voiceAgentEnabled ? " o recepcionista virtual de voz en el sitio" : ""}`,
     `- Calificación en Google: ${formatRating(defaultLocale)}/5 (${rating.count} reseñas)`,
     `- Idiomas: ${locales.join(", ")}`,
     "",
@@ -67,6 +68,7 @@ function links() {
     const c = getContent(locale);
     lines.push(`- [Sitio Web (${locale})](${routeUrl("home", locale)}): ${c.meta.title}`);
     lines.push(`- [Blog (${locale})](${routeUrl("blog", locale)}): ${c.blog.metaDescription}`);
+    lines.push(`- [${c.booking.title} (${locale})](${routeUrl("booking", locale)}): ${c.booking.metaDescription}`);
   }
   lines.push(`- [Versión extendida](${absoluteUrl("/llms-full.txt")}): servicios, doctores y FAQ completos en todos los idiomas`);
   return lines;

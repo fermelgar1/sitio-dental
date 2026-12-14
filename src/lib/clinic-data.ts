@@ -42,7 +42,7 @@ export const clinicDataSchema = z
         bookable: z.boolean(),
       }),
     ),
-    doctors: z.array(z.object({ name: z.string().min(1), specialty: nullableText, license: nullableText })),
+    doctors: z.array(z.object({ id: z.string().min(1), name: z.string().min(1), specialty: nullableText, license: nullableText })),
     faq: z.array(z.object({ question: z.string().min(1), answer: z.string().min(1) })),
   })
   .strict();
@@ -84,7 +84,7 @@ export function buildClinicData(locale: Locale): ClinicData {
       duration_minutes: s.durationMinutes,
       bookable: s.bookable,
     })),
-    doctors: doctorsWithContent(content).map((d) => ({ name: d.name, specialty: orNull(d.role), license: orNull(d.license) })),
+    doctors: doctorsWithContent(content).map((d) => ({ id: d.id, name: d.name, specialty: orNull(d.role), license: orNull(d.license) })),
     // FAQ con respuesta pendiente no se publican (igual que en llms.txt).
     faq: resolvedFaqs(locale, content).filter((f) => !isPending(f.question) && !isPending(f.answer)),
   };
