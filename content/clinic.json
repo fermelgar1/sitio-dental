@@ -1,0 +1,32 @@
+{
+  "name": "Giovanny López Odontología Integral",
+  "shortName": "Giovanny López",
+  "phone": "523310669107",
+  "phoneDisplay": "+52 331 066 9107",
+  "whatsapp": "523310669107",
+  "timezone": "America/Mexico_City",
+  "address": {
+    "street": "C. del Novillo 973",
+    "neighborhood": "Fracc. La Herradura",
+    "postalCode": "47182",
+    "city": "Arandas",
+    "region": "Jalisco",
+    "regionCode": "JAL",
+    "country": "México",
+    "countryCode": "MX"
+  },
+  "openingHours": [
+    {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "14:00"
+    }
+  ]
+}

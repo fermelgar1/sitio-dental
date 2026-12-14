@@ -3,7 +3,7 @@
  * horario legible, plantillas con datos de config y detección de placeholders `TODO`.
  */
 import type { SiteContent } from "@/content";
-import { fullAddress, localeTags, siteConfig, weekdays, type Doctor, type Locale } from "@/config/site.config";
+import { fullAddress, localeTags, siteConfig, weekdays, type Doctor, type Locale, type Weekday } from "@/config/site.config";
 
 /** Texto pendiente (placeholder `TODO`): se muestra en la página pero no se publica en JSON-LD/llms. */
 export const isPending = (value: string) => /\bTODO\b/.test(value);
@@ -22,13 +22,21 @@ const dayName = (locale: Locale, index: number) =>
   // 2024-01-01 fue lunes; `weekdays` empieza en lunes.
   new Intl.DateTimeFormat(localeTags[locale].hreflang, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + index)));
 
+/** Bloques `[abre, cierra]` de un día, ordenados (vacío = cerrado). */
+export function dayBlocks(day: Weekday): [string, string][] {
+  return siteConfig.openingHours
+    .filter((h) => h.days.includes(day))
+    .map((h): [string, string] => [h.opens, h.closes])
+    .sort(([a], [b]) => a.localeCompare(b));
+}
+
 const capitalize = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 
 /** Días consecutivos con el mismo horario, con nombres de día tal como los da Intl ("lunes a sábado" / "Monday to Saturday"). */
 function hourGroups(locale: Locale, content: SiteContent) {
   const slots = weekdays.map((day) => {
-    const spec = siteConfig.openingHours.find((h) => h.days.includes(day));
-    return spec ? `${spec.opens}–${spec.closes}` : content.contact.closed;
+    const blocks = dayBlocks(day);
+    return blocks.length ? blocks.map(([opens, closes]) => `${opens}–${closes}`).join(", ") : content.contact.closed;
   });
   const groups: { days: string; hours: string }[] = [];
   let start = 0;

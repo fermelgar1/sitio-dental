@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Nombre del consultorio",
+      "widget": "input"
+    },
+    "shortName": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Nombre corto",
+      "widget": "input",
+      "description": "Header en móvil."
+    },
+    "phone": {
+      "type": "string",
+      "pattern": "^\\d{10,15}$",
+      "title": "Teléfono",
+      "description": "Formato internacional sin +, espacios ni guiones (p. ej. 523310669107)."
+    },
+    "phoneDisplay": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Teléfono (como se muestra)",
+      "widget": "input"
+    },
+    "whatsapp": {
+      "type": "string",
+      "pattern": "^\\d{10,15}$",
+      "title": "WhatsApp",
+      "description": "Formato internacional sin +, espacios ni guiones (p. ej. 523310669107)."
+    },
+    "timezone": {
+      "default": "America/Mexico_City",
+      "title": "Zona horaria",
+      "description": "IANA, p. ej. America/Mexico_City.",
+      "type": "string"
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "street": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Calle y número",
+          "widget": "input"
+        },
+        "neighborhood": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Colonia",
+          "widget": "input"
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Código postal",
+          "widget": "input"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Ciudad",
+          "widget": "input"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Estado",
+          "widget": "input"
+        },
+        "regionCode": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Clave del estado",
+          "widget": "input"
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "title": "País",
+          "widget": "input"
+        },
+        "countryCode": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "title": "Clave del país (ISO, p. ej. MX)"
+        }
+      },
+      "required": [
+        "street",
+        "neighborhood",
+        "postalCode",
+        "city",
+        "region",
+        "regionCode",
+        "country",
+        "countryCode"
+      ],
+      "additionalProperties": false,
+      "title": "Dirección"
+    },
+    "openingHours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "title": "Día"
+            },
+            "title": "Días"
+          },
+          "opens": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Abre",
+            "description": "HH:MM (24 h)."
+          },
+          "closes": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Cierra",
+            "description": "HH:MM (24 h)."
+          }
+        },
+        "required": [
+          "days",
+          "opens",
+          "closes"
+        ],
+        "additionalProperties": false,
+        "title": "Horario"
+      },
+      "title": "Horario",
+      "description": "Días no listados = cerrado. Un día puede tener varios bloques (p. ej. mañana y tarde)."
+    }
+  },
+  "required": [
+    "name",
+    "shortName",
+    "phone",
+    "phoneDisplay",
+    "whatsapp",
+    "timezone",
+    "address",
+    "openingHours"
+  ],
+  "additionalProperties": false,
+  "title": "Datos del consultorio"
+}
