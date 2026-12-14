@@ -298,7 +298,6 @@ export const clinicSchema = z
           return false;
         }
       }, "Zona horaria IANA inválida")
-      .default("America/Mexico_City")
       .meta({ title: "Zona horaria", description: "IANA, p. ej. America/Mexico_City." }),
     address: z
       .object({
@@ -323,7 +322,20 @@ export const clinicSchema = z
           .refine((h) => h.opens < h.closes, { message: "Debe abrir antes de cerrar", path: ["closes"] })
           .meta({ title: "Horario" }),
       )
-      .meta({ title: "Horario", description: "Días no listados = cerrado. Un día puede tener varios bloques (p. ej. mañana y tarde)." }),
+      .superRefine((entries, ctx) => {
+        // Bloques del mismo día no se traslapan (ni repiten el día).
+        for (const day of weekdays) {
+          const ranges = entries
+            .map((h, i) => ({ ...h, i }))
+            .filter((h) => h.days.includes(day))
+            .sort((a, b) => a.opens.localeCompare(b.opens));
+          for (const h of entries) if (h.days.filter((d) => d === day).length > 1) ctx.addIssue({ code: "custom", message: `${day} repetido` });
+          for (let k = 1; k < ranges.length; k++)
+            if (ranges[k].opens < ranges[k - 1].closes)
+              ctx.addIssue({ code: "custom", path: [ranges[k].i, "opens"], message: `Se traslapa con otro bloque del ${day}` });
+        }
+      })
+      .meta({ title: "Horario", description: "Días no listados = cerrado. Un día puede tener varios bloques (p. ej. mañana y tarde) que no se traslapen; no cruza medianoche." }),
   })
   .strict()
   .meta({ title: "Datos del consultorio" });

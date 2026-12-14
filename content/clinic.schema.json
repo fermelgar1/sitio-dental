@@ -34,10 +34,9 @@
       "description": "Formato internacional sin +, espacios ni guiones (p. ej. 523310669107)."
     },
     "timezone": {
-      "default": "America/Mexico_City",
+      "type": "string",
       "title": "Zona horaria",
-      "description": "IANA, p. ej. America/Mexico_City.",
-      "type": "string"
+      "description": "IANA, p. ej. America/Mexico_City."
     },
     "address": {
       "type": "object",
@@ -148,7 +147,7 @@
         "title": "Horario"
       },
       "title": "Horario",
-      "description": "Días no listados = cerrado. Un día puede tener varios bloques (p. ej. mañana y tarde)."
+      "description": "Días no listados = cerrado. Un día puede tener varios bloques (p. ej. mañana y tarde) que no se traslapen; no cruza medianoche."
     }
   },
   "required": [
