@@ -2,8 +2,8 @@
   "$comment": "Contrato con fermelgar1/cms: qué archivos edita el CMS y con qué esquema. Campos, etiquetas y widgets salen de content/schema.json (generado desde src/content/schema.ts con `npm run content`).",
   "version": 1,
   "site": {
-    "id": "portafolio",
-    "repo": "fermelgar1/portafolio",
+    "id": "sitio-dental",
+    "repo": "fermelgar1/sitio-dental",
     "branch": "main"
   },
   "locales": ["es", "en"],

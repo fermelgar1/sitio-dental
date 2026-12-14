@@ -1,8 +1,8 @@
 @AGENTS.md
 
-# Portafolio · Sitio A (base reutilizable para clientes)
+# Sitio dental · Sitio B (Giovanny López Odontología Integral)
 
-Next.js 16 App Router con `output: "export"` (SSG puro, sin servidor) + Tailwind v4. Bilingüe ES/EN. Objetivo: Lighthouse 98–100 y SEO/GEO. Repo: `fermelgar1/portafolio` (cuenta personal; nunca `fernandomelgar1`).
+Landing del consultorio, creada desde la base de `fermelgar1/portafolio` (Sitio A). Next.js 16 App Router con `output: "export"` (SSG puro, sin servidor) + Tailwind v4. Bilingüe ES/EN. Objetivo: Lighthouse 98–100 y SEO/GEO local. Repo: `fermelgar1/sitio-dental` (cuenta personal; nunca `fernandomelgar1`). Mejoras genéricas de la base se proponen también en Sitio A.
 
 ## Comandos
 - `npm run dev` → http://localhost:3000/es/
@@ -12,19 +12,19 @@ Next.js 16 App Router con `output: "export"` (SSG puro, sin servidor) + Tailwind
 ## Arquitectura (contenido desacoplado del código)
 - `src/config/site.config.ts` — negocio, contacto, ubicación, redes, `routes` (alimenta sitemap/llms), helpers `localizedUrl`, `whatsappHref`
 - `src/config/theme.config.ts` — colores → variables `--theme-*` inyectadas en `<head>` → utilidades Tailwind (`bg-surface`, `text-ink`, `bg-brand`…) definidas en `src/app/globals.css`
-- `src/config/schema.config.ts` — grafo JSON-LD (`businessType` cambia a Dentist/MedicalClinic para Sitio B)
-- `content/{es,en}.json` — textos (los edita el CMS); esquema zod en `src/content/schema.ts` (tipos vía `z.infer`), validado al cargar en `src/content/index.ts` y por `npm run content` (prebuild, genera `content/schema.json`). `cms.config.json` = contrato con `fermelgar1/cms`
+- `src/config/schema.config.ts` — grafo JSON-LD (`businessType: "Dentist"`; doctores como `Person`)
+- `content/{es,en}.json` — textos (los edita el CMS); esquema zod en `src/content/schema.ts` (tipos vía `z.infer`), validado al cargar en `src/content/index.ts` y por `npm run content` (prebuild, genera `content/schema.json`). `cms.config.json` = contrato con `fermelgar1/cms` (sitio `sitio-dental`)
 - `content/blog/{es,en}/{slug}.md` — blog (frontmatter zod en `src/content/blog.ts` → `content/blog.schema.json`; Markdown GFM sin HTML crudo); rutas `[lang]/blog` y `[lang]/blog/[slug]`, entradas en sitemap/llms-full
 - Imágenes del CMS: campos `image()` (`src/content/image.ts`, `{src, alt}`, `widget: "image"`) → `scripts/media.mjs` (`npm run media`, en predev/prebuild) valida origen `CMS_MEDIA_ORIGIN`, descarga a `.cache/media/`, genera AVIF/WebP + og JPEG con sharp en `public/media/` y el manifiesto `.cache/media-manifest.json` → `<CmsImage>` / `cmsOgImage()` (`src/lib/media.ts`; lectura del manifiesto en `src/content/media.ts`). Imágenes del cuerpo Markdown: `bodyImageUrls` las recolecta para media.mjs, `renderPost()` las emite como `<picture>` y llms-full usa la URL del sitio
 - `src/lib/llms.ts` — genera `/llms.txt` y `/llms-full.txt` (route handlers `force-static`)
-- `src/app/[lang]/` — root layout + página por idioma; `src/app/(root)/` — `/` redirige a `/es/`
+- `src/app/[lang]/` — root layout + página por idioma; `marca/` = manual de marca interno (noindex, fuera del sitemap); `src/app/(root)/` — `/` redirige a `/es/`
 - `src/components/` — secciones semánticas; Server Components por defecto. Único client component: `VoiceWidget` (recepcionista ElevenLabs, carga diferida; botones vía `data-voice-open`). Datos derivados (horario, FAQ resueltas, `TODO` pendientes) en `src/lib/clinic.ts`.
 
 ## Reglas
 - Nada de features que requieran servidor (Server Actions, cookies, headers, rewrites, `next/image` con loader por defecto).
 - Un solo `<h1>` por página; secciones con `Section` (h2 + aria-labelledby).
 - Textos nunca hardcodeados en componentes: van en `content/*.json`.
-- No inventar métricas ni datos del negocio; dejar `TODO`.
+- No inventar métricas ni datos del consultorio (precios, reseñas, cédulas, horarios, casos); dejar `TODO`. Contenido de salud: sin promesas de resultados ni diagnósticos.
 - Mínimo JS en cliente (p. ej. acordeón con `<details>`).
 
 ## Eficiencia de tokens (obligatorio)

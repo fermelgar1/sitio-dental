@@ -46,3 +46,6 @@ out/
 # imágenes del CMS (scripts/media.mjs)
 .cache/
 /public/media/
+
+# Claude Code (worktrees y ajustes locales)
+/.claude/
