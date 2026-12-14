@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getContent, hasLocale } from "@/content";
@@ -7,14 +7,8 @@ import { absoluteUrl, localeTags, locales, routeAlternates, routeUrl, siteConfig
 import { themeConfig, themeCssVariables } from "@/config/theme.config";
 import { cmsOgImage } from "@/lib/media";
 
-const sans = Geist({ variable: "--font-sans-family", subsets: ["latin"], display: "swap" });
-// Fuente display solo para h1/h2: un único peso (700) para no cargar de más.
-const display = Bricolage_Grotesque({
-  variable: "--font-display-family",
-  subsets: ["latin"],
-  weight: "700",
-  display: "swap",
-});
+// Inter variable: una sola fuente para texto y titulares (700–800 en azul marino).
+const sans = Inter({ variable: "--font-sans-family", subsets: ["latin"], display: "swap" });
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -29,7 +23,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { meta } = getContent(lang);
   const ogImage = meta.ogImage
     ? cmsOgImage(meta.ogImage)
-    : { url: absoluteUrl(siteConfig.ogImage[lang]), width: 1200, height: 630, alt: siteConfig.businessName };
+    : { url: absoluteUrl(siteConfig.ogImage[lang]), width: 1200, height: 630, alt: siteConfig.name };
   return {
     metadataBase: new URL(siteConfig.url),
     title: meta.title,
@@ -43,7 +37,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       title: meta.title,
       description: meta.description,
       url: routeUrl("home", lang),
-      siteName: siteConfig.businessName,
+      siteName: siteConfig.name,
       locale: localeTags[lang].og,
       images: [ogImage],
     },
@@ -55,7 +49,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={localeTags[lang].hreflang} className={`${sans.variable} ${display.variable} h-full antialiased`}>
+    <html lang={localeTags[lang].hreflang} className={`${sans.variable} h-full antialiased`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCssVariables() }} />
       </head>

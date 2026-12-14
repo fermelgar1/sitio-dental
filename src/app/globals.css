@@ -7,11 +7,14 @@
 @theme inline {
   --color-surface: var(--theme-surface);
   --color-surface-raised: var(--theme-surface-raised);
+  --color-card: var(--theme-card);
   --color-line: var(--theme-line);
   --color-ink: var(--theme-ink);
   --color-ink-muted: var(--theme-ink-muted);
+  --color-ink-strong: var(--theme-ink-strong);
   --color-brand: var(--theme-brand);
   --color-brand-ink: var(--theme-brand-ink);
+  --color-brand-hover: var(--theme-brand-hover);
   --color-brand-50: var(--theme-brand-50);
   --color-brand-100: var(--theme-brand-100);
   --color-brand-200: var(--theme-brand-200);
@@ -24,11 +27,14 @@
   --color-brand-900: var(--theme-brand-900);
   --color-brand-950: var(--theme-brand-950);
   --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-ink: var(--theme-accent-ink);
   --color-negative: var(--theme-negative);
   --color-positive: var(--theme-positive);
   --radius-card: var(--theme-radius);
+  --shadow-soft: 0 1px 2px rgb(18 59 79 / 0.05), 0 12px 32px -16px rgb(18 59 79 / 0.2);
   --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-family), var(--font-sans-family), ui-sans-serif, sans-serif;
+  --font-display: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
   --text-display: var(--theme-text-display);
   --text-display--line-height: var(--theme-text-display-lh);
   --text-heading: var(--theme-text-heading);
@@ -66,6 +72,44 @@ details[open] .faq-icon {
   transition: transform 200ms ease;
 }
 
+/* Orbe de voz de la recepcionista virtual: solo CSS, decorativo. */
+.voice-orb {
+  background:
+    radial-gradient(circle at 35% 30%, color-mix(in oklab, white 70%, transparent), transparent 45%),
+    conic-gradient(from 140deg, var(--color-brand-300), var(--color-brand), var(--color-ink-strong), var(--color-brand-400), var(--color-brand-300));
+  box-shadow: 0 18px 40px -16px color-mix(in oklab, var(--color-brand) 70%, transparent);
+}
+.voice-orb::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: inherit;
+  border: 2px solid color-mix(in oklab, var(--color-brand) 35%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voice-orb {
+    animation: orb-breathe 4s ease-in-out infinite;
+  }
+  .voice-orb::after {
+    animation: orb-ring 2.6s ease-out infinite;
+  }
+}
+@keyframes orb-breathe {
+  50% {
+    transform: scale(1.04);
+  }
+}
+@keyframes orb-ring {
+  from {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
 /* Microinteracciones solo CSS: elevar tarjetas y CTAs al pasar el cursor */
 @media (prefers-reduced-motion: no-preference) {
   .lift {
@@ -76,7 +120,7 @@ details[open] .faq-icon {
   }
   .lift:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--color-ink) 25%, transparent);
+    box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--color-ink-strong) 30%, transparent);
   }
 }
 
@@ -90,10 +134,10 @@ details[open] .faq-icon {
   font-size: var(--text-lead);
   line-height: 1.75;
   > * + * { margin-top: 1.25em; }
-  h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; margin-top: 2em; text-wrap: balance; }
+  h2, h3, h4 { font-family: var(--font-display); font-weight: 800; color: var(--color-ink-strong); line-height: 1.25; margin-top: 2em; text-wrap: balance; }
   h2 { font-size: var(--text-heading); }
   h3 { font-size: 1.25em; }
-  a { color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 2px; }
+  a { color: var(--color-brand-hover); text-decoration: underline; text-underline-offset: 2px; }
   a:hover { color: var(--color-ink); }
   ul, ol { padding-left: 1.5em; }
   ul { list-style: disc; }

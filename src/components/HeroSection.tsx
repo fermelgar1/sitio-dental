@@ -1,47 +1,69 @@
 import type { SiteContent } from "@/content";
-import { contactHref, type Locale } from "@/config/site.config";
-import { CmsImage } from "./CmsImage";
+import { siteConfig, whatsappHref, type Locale } from "@/config/site.config";
+import { fill, formatRating } from "@/lib/clinic";
+import { Icon } from "./Icon";
+import { VoiceButton } from "./VoiceButton";
+import { btnBook, btnOutline, btnPrimary, card } from "./ui";
 
 export function HeroSection({ locale, content }: { locale: Locale; content: SiteContent }) {
   const { hero } = content;
+  const rating = { rating: formatRating(locale), count: siteConfig.rating.count };
   return (
-    <section aria-labelledby="hero-title" className="border-b border-line bg-surface-raised">
-      <div className="mx-auto max-w-4xl px-5 pb-20 pt-20 text-center sm:pb-28 sm:pt-28">
-        <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-medium text-ink-muted sm:text-sm">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
-          {hero.badge}
-        </p>
-        <h1
-          id="hero-title"
-          className="mt-8 font-display text-display font-bold tracking-tight text-balance"
-        >
-          {hero.title}
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lead text-pretty text-ink-muted">{hero.subtitle}</p>
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href={contactHref(locale)}
-            rel="noopener"
-            target="_blank"
-            className="w-full rounded-lg bg-brand px-6 py-3.5 font-semibold text-brand-ink lift transition-colors hover:bg-brand-700 sm:w-auto"
+    <section aria-labelledby="hero-title" className="border-b border-line">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:py-20 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-1.5 text-sm font-semibold text-brand-hover">
+            <Icon name="map-pin" />
+            {hero.eyebrow}
+          </p>
+          <h1
+            id="hero-title"
+            className="mt-6 font-display text-display font-extrabold tracking-tight text-balance text-ink-strong"
           >
-            {hero.primaryCta}
-          </a>
-          <a
-            href="#caso-de-estudio"
-            className="w-full rounded-lg border border-line px-6 py-3.5 font-semibold transition-colors hover:border-ink hover:bg-surface sm:w-auto"
-          >
-            {hero.secondaryCta}
-          </a>
+            {hero.title}
+          </h1>
+          <p className="mt-6 max-w-xl text-lead text-pretty text-ink-muted">{hero.subtitle}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={whatsappHref(locale)} target="_blank" rel="noopener" className={btnBook}>
+              <Icon name="message-circle" />
+              {hero.whatsappCta}
+            </a>
+            <VoiceButton locale={locale} className={btnOutline}>
+              <Icon name="mic" />
+              {hero.voiceCta}
+            </VoiceButton>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink-muted">
+            <li className="inline-flex items-center gap-1.5">
+              <Icon name="star" filled className="size-4 text-accent" />
+              {fill(hero.ratingLabel, rating)}
+            </li>
+            <li className="inline-flex items-center gap-1.5">
+              <Icon name="check" className="size-4 text-brand" />
+              {hero.specialty}
+            </li>
+            <li className="inline-flex items-center gap-1.5">
+              <Icon name="check" className="size-4 text-brand" />
+              {hero.doctorsLabel}
+            </li>
+          </ul>
         </div>
-        {hero.image && (
-          <CmsImage
-            image={hero.image}
-            sizes="(min-width: 896px) 856px, calc(100vw - 2.5rem)"
-            priority
-            className="mx-auto mt-14 h-auto w-full rounded-2xl border border-line"
-          />
-        )}
+
+        <aside aria-labelledby="hero-receptionist" className={`${card} p-8 text-center`}>
+          <div aria-hidden="true" className="voice-orb relative mx-auto size-28 rounded-full" />
+          <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-hover">
+            <span className="size-2 rounded-full bg-brand" />
+            {hero.receptionistStatus}
+          </p>
+          <h2 id="hero-receptionist" className="mt-4 text-xl font-extrabold text-ink-strong">
+            {hero.receptionistTitle}
+          </h2>
+          <p className="mt-2 text-ink-muted">{hero.receptionistBody}</p>
+          <VoiceButton locale={locale} className={`${btnPrimary} mt-6 w-full`}>
+            <Icon name="mic" />
+            {hero.receptionistCta}
+          </VoiceButton>
+        </aside>
       </div>
     </section>
   );

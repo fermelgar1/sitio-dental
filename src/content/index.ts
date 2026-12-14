@@ -25,4 +25,4 @@ export function getContent(locale: Locale): SiteContent {
 }
 
 export { siteContentSchema } from "./schema";
-export type { SiteContent, Faq, ServicePackage } from "./schema";
+export type { SiteContent, Faq, Service, DoctorContent, Review } from "./schema";

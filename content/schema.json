@@ -67,10 +67,22 @@
           "title": "Servicios",
           "widget": "input"
         },
-        "method": {
+        "doctors": {
           "type": "string",
           "minLength": 1,
-          "title": "Método",
+          "title": "Doctores",
+          "widget": "input"
+        },
+        "receptionist": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Recepcionista virtual",
+          "widget": "input"
+        },
+        "reviews": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Opiniones",
           "widget": "input"
         },
         "faq": {
@@ -85,16 +97,22 @@
           "title": "Contacto",
           "widget": "input"
         },
-        "about": {
+        "book": {
           "type": "string",
           "minLength": 1,
-          "title": "Sobre mí",
+          "title": "Botón agendar",
           "widget": "input"
         },
-        "blog": {
+        "whatsapp": {
           "type": "string",
           "minLength": 1,
-          "title": "Blog",
+          "title": "Etiqueta WhatsApp (barra superior)",
+          "widget": "input"
+        },
+        "menu": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Menú (móvil)",
           "widget": "input"
         },
         "skipToContent": {
@@ -108,17 +126,27 @@
           "minLength": 1,
           "title": "Cambiar idioma",
           "widget": "input"
+        },
+        "mainLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Nombre accesible del menú principal",
+          "widget": "input"
         }
       },
       "required": [
         "services",
-        "method",
+        "doctors",
+        "receptionist",
+        "reviews",
         "faq",
         "contact",
-        "about",
-        "blog",
+        "book",
+        "whatsapp",
+        "menu",
         "skipToContent",
-        "switchLanguage"
+        "switchLanguage",
+        "mainLabel"
       ],
       "additionalProperties": false,
       "title": "Navegación"
@@ -126,7 +154,7 @@
     "hero": {
       "type": "object",
       "properties": {
-        "badge": {
+        "eyebrow": {
           "type": "string",
           "minLength": 1,
           "title": "Antetítulo",
@@ -144,180 +172,78 @@
           "title": "Subtítulo",
           "widget": "textarea"
         },
-        "primaryCta": {
+        "whatsappCta": {
           "type": "string",
           "minLength": 1,
-          "title": "CTA principal",
+          "title": "CTA WhatsApp",
           "widget": "input"
         },
-        "secondaryCta": {
+        "voiceCta": {
           "type": "string",
           "minLength": 1,
-          "title": "CTA secundario",
+          "title": "CTA recepcionista",
           "widget": "input"
         },
-        "image": {
-          "type": "object",
-          "properties": {
-            "src": {
-              "type": "string",
-              "format": "uri",
-              "title": "Imagen",
-              "widget": "image"
-            },
-            "alt": {
-              "type": "string",
-              "minLength": 1,
-              "title": "Texto alternativo",
-              "description": "Describe la imagen (accesibilidad y SEO).",
-              "widget": "input"
-            }
-          },
-          "required": [
-            "src",
-            "alt"
-          ],
-          "additionalProperties": false,
-          "title": "Imagen",
-          "description": "Opcional. Se muestra bajo los CTA (imagen principal, LCP)."
+        "ratingLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Confianza: rating",
+          "widget": "input",
+          "description": "Placeholders: {rating}, {count}."
+        },
+        "specialty": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Confianza: especialidad",
+          "widget": "input"
+        },
+        "doctorsLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Confianza: doctores",
+          "widget": "input"
+        },
+        "receptionistTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Tarjeta recepcionista: título",
+          "widget": "input"
+        },
+        "receptionistBody": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Tarjeta recepcionista: texto",
+          "widget": "textarea"
+        },
+        "receptionistStatus": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Tarjeta recepcionista: estado",
+          "widget": "input"
+        },
+        "receptionistCta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Tarjeta recepcionista: botón",
+          "widget": "input"
         }
       },
       "required": [
-        "badge",
+        "eyebrow",
         "title",
         "subtitle",
-        "primaryCta",
-        "secondaryCta"
+        "whatsappCta",
+        "voiceCta",
+        "ratingLabel",
+        "specialty",
+        "doctorsLabel",
+        "receptionistTitle",
+        "receptionistBody",
+        "receptionistStatus",
+        "receptionistCta"
       ],
       "additionalProperties": false,
       "title": "Hero"
-    },
-    "problem": {
-      "type": "object",
-      "properties": {
-        "title": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título",
-          "widget": "input"
-        },
-        "intro": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Intro",
-          "widget": "textarea"
-        },
-        "traditionalTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título columna tradicional",
-          "widget": "input"
-        },
-        "traditional": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Elemento",
-            "widget": "input"
-          },
-          "title": "Puntos tradicional"
-        },
-        "omnichannelTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título columna omnicanal",
-          "widget": "input"
-        },
-        "omnichannel": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Elemento",
-            "widget": "input"
-          },
-          "title": "Puntos omnicanal"
-        }
-      },
-      "required": [
-        "title",
-        "intro",
-        "traditionalTitle",
-        "traditional",
-        "omnichannelTitle",
-        "omnichannel"
-      ],
-      "additionalProperties": false,
-      "title": "Problema vs solución"
-    },
-    "authority": {
-      "type": "object",
-      "properties": {
-        "title": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título",
-          "widget": "input"
-        },
-        "intro": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Intro",
-          "widget": "textarea"
-        },
-        "highlights": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "title": {
-                "type": "string",
-                "minLength": 1,
-                "title": "Título",
-                "widget": "input"
-              },
-              "body": {
-                "type": "string",
-                "minLength": 1,
-                "title": "Texto",
-                "widget": "textarea"
-              }
-            },
-            "required": [
-              "title",
-              "body"
-            ],
-            "additionalProperties": false,
-            "title": "Destacado"
-          },
-          "title": "Destacados"
-        },
-        "caseStudyTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título caso de estudio",
-          "widget": "input"
-        },
-        "caseStudyPending": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Caso de estudio (pendiente)",
-          "widget": "textarea"
-        }
-      },
-      "required": [
-        "title",
-        "intro",
-        "highlights",
-        "caseStudyTitle",
-        "caseStudyPending"
-      ],
-      "additionalProperties": false,
-      "title": "Autoridad y experiencia"
     },
     "services": {
       "type": "object",
@@ -334,13 +260,19 @@
           "title": "Intro",
           "widget": "textarea"
         },
-        "cta": {
+        "fromLabel": {
           "type": "string",
           "minLength": 1,
-          "title": "CTA",
+          "title": "Prefijo de precio (\"desde\")",
           "widget": "input"
         },
-        "packages": {
+        "featuredLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Etiqueta de destacado",
+          "widget": "input"
+        },
+        "items": {
           "minItems": 1,
           "type": "array",
           "items": {
@@ -350,7 +282,7 @@
                 "type": "string",
                 "pattern": "^[a-z0-9-]+$",
                 "title": "ID",
-                "description": "Slug estable (kebab-case); ancla y @id en JSON-LD."
+                "description": "Slug estable (kebab-case); @id en JSON-LD."
               },
               "name": {
                 "type": "string",
@@ -358,45 +290,118 @@
                 "title": "Nombre",
                 "widget": "input"
               },
-              "billing": {
+              "description": {
                 "type": "string",
                 "minLength": 1,
-                "title": "Cobro",
-                "widget": "input",
-                "description": "\"Pago único\" / \"Mensual\""
+                "title": "Descripción (una línea)",
+                "widget": "input"
               },
               "price": {
                 "type": "string",
                 "minLength": 1,
-                "title": "Precio (texto visible)",
-                "widget": "input"
-              },
-              "priceFrom": {
-                "type": "number",
-                "minimum": 0,
                 "title": "Precio desde",
-                "description": "Mínimo numérico para Offer en JSON-LD."
+                "widget": "input",
+                "description": "Solo el monto, p. ej. \"$500\". \"TODO\" = se muestra \"$___\" y no va al JSON-LD."
               },
-              "priceTo": {
-                "type": "number",
-                "minimum": 0,
-                "title": "Precio hasta"
-              },
-              "currency": {
+              "icon": {
                 "type": "string",
                 "enum": [
-                  "MXN",
-                  "USD"
+                  "sparkles",
+                  "smile",
+                  "tooth",
+                  "sun",
+                  "shield-check",
+                  "heart"
                 ],
-                "title": "Moneda"
+                "title": "Icono"
               },
-              "description": {
+              "featured": {
+                "title": "Destacado",
+                "description": "La especialidad del consultorio.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "description",
+              "price",
+              "icon"
+            ],
+            "additionalProperties": false,
+            "title": "Servicio"
+          },
+          "title": "Servicios"
+        }
+      },
+      "required": [
+        "title",
+        "intro",
+        "fromLabel",
+        "featuredLabel",
+        "items"
+      ],
+      "additionalProperties": false,
+      "title": "Servicios"
+    },
+    "doctors": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "licenseLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Etiqueta cédula",
+          "widget": "input"
+        },
+        "instagramCta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Botón Instagram",
+          "widget": "input"
+        },
+        "whatsappCta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Botón WhatsApp",
+          "widget": "input"
+        },
+        "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$",
+                "title": "ID",
+                "description": "Debe coincidir con un doctor de site.config.ts (nombre, cédula, IG, WhatsApp)."
+              },
+              "role": {
                 "type": "string",
                 "minLength": 1,
-                "title": "Descripción",
+                "title": "Especialidad / rol",
+                "widget": "input"
+              },
+              "bio": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Descripción breve",
                 "widget": "textarea"
               },
-              "deliverables": {
+              "credentials": {
                 "minItems": 1,
                 "type": "array",
                 "items": {
@@ -405,38 +410,196 @@
                   "title": "Elemento",
                   "widget": "input"
                 },
-                "title": "Entregables"
+                "title": "Credenciales"
               },
-              "featured": {
-                "title": "Destacado",
-                "type": "boolean"
+              "photo": {
+                "type": "object",
+                "properties": {
+                  "src": {
+                    "type": "string",
+                    "format": "uri",
+                    "title": "Imagen",
+                    "widget": "image"
+                  },
+                  "alt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "title": "Texto alternativo",
+                    "description": "Describe la imagen (accesibilidad y SEO).",
+                    "widget": "input"
+                  }
+                },
+                "required": [
+                  "src",
+                  "alt"
+                ],
+                "additionalProperties": false,
+                "title": "Foto",
+                "description": "Opcional. Retrato; si falta se muestran sus iniciales."
               }
             },
             "required": [
               "id",
-              "name",
-              "billing",
-              "price",
-              "priceFrom",
-              "priceTo",
-              "currency",
-              "description",
-              "deliverables"
+              "role",
+              "bio",
+              "credentials"
             ],
             "additionalProperties": false,
-            "title": "Paquete"
+            "title": "Doctor"
           },
-          "title": "Paquetes"
+          "title": "Doctores"
         }
       },
       "required": [
         "title",
         "intro",
-        "cta",
-        "packages"
+        "licenseLabel",
+        "instagramCta",
+        "whatsappCta",
+        "items"
       ],
       "additionalProperties": false,
-      "title": "Servicios"
+      "title": "Doctores"
+    },
+    "receptionist": {
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Antetítulo",
+          "widget": "input"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "points": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Elemento",
+            "widget": "input"
+          },
+          "title": "Puntos"
+        },
+        "cta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Botón hablar",
+          "widget": "input"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Nota",
+          "widget": "textarea",
+          "description": "Aviso bajo el botón (p. ej. permiso de micrófono)."
+        }
+      },
+      "required": [
+        "eyebrow",
+        "title",
+        "intro",
+        "points",
+        "cta",
+        "note"
+      ],
+      "additionalProperties": false,
+      "title": "Recepcionista virtual"
+    },
+    "reviews": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Resumen",
+          "widget": "input",
+          "description": "Placeholders: {rating}, {count}."
+        },
+        "seeAll": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Ver en Google",
+          "widget": "input"
+        },
+        "starsLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Texto accesible de estrellas",
+          "widget": "input",
+          "description": "Placeholder: {rating}."
+        },
+        "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "author": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Autor",
+                "widget": "input"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Reseña",
+                "widget": "textarea",
+                "description": "\"TODO\" = placeholder, no se publica en JSON-LD/llms."
+              },
+              "rating": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "title": "Estrellas"
+              }
+            },
+            "required": [
+              "author",
+              "text",
+              "rating"
+            ],
+            "additionalProperties": false,
+            "title": "Reseña"
+          },
+          "title": "Reseñas"
+        }
+      },
+      "required": [
+        "title",
+        "intro",
+        "summary",
+        "seeAll",
+        "starsLabel",
+        "items"
+      ],
+      "additionalProperties": false,
+      "title": "Opiniones"
     },
     "faq": {
       "type": "object",
@@ -498,93 +661,69 @@
           "title": "Intro",
           "widget": "textarea"
         },
-        "nameLabel": {
+        "addressLabel": {
           "type": "string",
           "minLength": 1,
-          "title": "Etiqueta nombre",
+          "title": "Etiqueta dirección",
           "widget": "input"
         },
-        "businessLabel": {
+        "hoursLabel": {
           "type": "string",
           "minLength": 1,
-          "title": "Etiqueta negocio",
+          "title": "Etiqueta horario",
           "widget": "input"
         },
-        "websiteLabel": {
+        "closed": {
           "type": "string",
           "minLength": 1,
-          "title": "Etiqueta sitio web",
+          "title": "Cerrado",
           "widget": "input"
         },
-        "websitePlaceholder": {
+        "through": {
           "type": "string",
           "minLength": 1,
-          "title": "Placeholder sitio web",
+          "title": "Conector de rango de días (\"a\")",
           "widget": "input"
         },
-        "submit": {
+        "whatsappLabel": {
           "type": "string",
           "minLength": 1,
-          "title": "Botón enviar (WhatsApp)",
+          "title": "Etiqueta WhatsApp",
           "widget": "input"
         },
-        "submitEmail": {
+        "instagramLabel": {
           "type": "string",
           "minLength": 1,
-          "title": "Botón enviar (correo)",
-          "widget": "input",
-          "description": "Cuando no hay WhatsApp configurado."
-        },
-        "emailDirect": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Texto previo al email",
-          "widget": "input",
-          "description": "Cuando no hay WhatsApp configurado."
-        },
-        "whatsappFallback": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Fallback WhatsApp",
+          "title": "Etiqueta Instagram",
           "widget": "input"
         },
-        "emailFallback": {
+        "cta": {
           "type": "string",
           "minLength": 1,
-          "title": "Fallback correo",
+          "title": "Botón agendar",
           "widget": "input"
         },
-        "messageTemplate": {
+        "mapCta": {
           "type": "string",
           "minLength": 1,
-          "title": "Plantilla de mensaje",
-          "widget": "textarea",
-          "description": "Placeholders: {name}, {business}, {website}."
-        },
-        "websiteSuffix": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Sufijo sitio web",
+          "title": "Abrir mapa",
           "widget": "input"
         }
       },
       "required": [
         "title",
         "intro",
-        "nameLabel",
-        "businessLabel",
-        "websiteLabel",
-        "websitePlaceholder",
-        "submit",
-        "submitEmail",
-        "emailDirect",
-        "whatsappFallback",
-        "emailFallback",
-        "messageTemplate",
-        "websiteSuffix"
+        "addressLabel",
+        "hoursLabel",
+        "closed",
+        "through",
+        "whatsappLabel",
+        "instagramLabel",
+        "cta",
+        "mapCta"
       ],
       "additionalProperties": false,
-      "title": "Contacto"
+      "title": "Contacto / Visítanos"
     },
     "footer": {
       "type": "object",
@@ -594,214 +733,42 @@
           "minLength": 1,
           "title": "Derechos",
           "widget": "input"
+        },
+        "responsible": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Responsable sanitario",
+          "widget": "input",
+          "description": "Antecede al nombre del doctor responsable."
+        },
+        "licenseLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Etiqueta cédula",
+          "widget": "input"
+        },
+        "cofeprisLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Etiqueta COFEPRIS",
+          "widget": "input"
+        },
+        "privacy": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Aviso de privacidad",
+          "widget": "input"
         }
       },
       "required": [
-        "rights"
+        "rights",
+        "responsible",
+        "licenseLabel",
+        "cofeprisLabel",
+        "privacy"
       ],
       "additionalProperties": false,
       "title": "Pie de página"
-    },
-    "about": {
-      "type": "object",
-      "properties": {
-        "metaTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título SEO",
-          "widget": "input",
-          "description": "Con el nombre primero."
-        },
-        "metaDescription": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Meta descripción",
-          "widget": "textarea"
-        },
-        "eyebrow": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Antetítulo",
-          "widget": "input",
-          "description": "Va sobre el h1 (el h1 es el nombre)."
-        },
-        "lead": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Intro",
-          "widget": "textarea",
-          "description": "Primera persona; también Person.description y llms.txt."
-        },
-        "photo": {
-          "type": "object",
-          "properties": {
-            "src": {
-              "type": "string",
-              "format": "uri",
-              "title": "Imagen",
-              "widget": "image"
-            },
-            "alt": {
-              "type": "string",
-              "minLength": 1,
-              "title": "Texto alternativo",
-              "description": "Describe la imagen (accesibilidad y SEO).",
-              "widget": "input"
-            }
-          },
-          "required": [
-            "src",
-            "alt"
-          ],
-          "additionalProperties": false,
-          "title": "Foto",
-          "description": "Opcional. Retrato cuadrado; también og:image de la página."
-        },
-        "bioTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título bio",
-          "widget": "input"
-        },
-        "bio": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Párrafo",
-            "widget": "textarea"
-          },
-          "title": "Bio (párrafos)"
-        },
-        "hobbiesTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título hobbies",
-          "widget": "input"
-        },
-        "hobbies": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Elemento",
-            "widget": "input"
-          },
-          "title": "Hobbies"
-        },
-        "experienceTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título experiencia",
-          "widget": "input"
-        },
-        "experience": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "period": {
-                "type": "string",
-                "minLength": 1,
-                "title": "Periodo",
-                "widget": "input"
-              },
-              "role": {
-                "type": "string",
-                "minLength": 1,
-                "title": "Rol",
-                "widget": "input"
-              },
-              "org": {
-                "type": "string",
-                "minLength": 1,
-                "title": "Organización",
-                "widget": "input"
-              },
-              "body": {
-                "type": "string",
-                "minLength": 1,
-                "title": "Descripción",
-                "widget": "textarea"
-              }
-            },
-            "required": [
-              "period",
-              "role",
-              "org",
-              "body"
-            ],
-            "additionalProperties": false,
-            "title": "Puesto"
-          },
-          "title": "Experiencia"
-        },
-        "capabilitiesTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título capacidades",
-          "widget": "input"
-        },
-        "capabilities": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Elemento",
-            "widget": "input"
-          },
-          "title": "Capacidades"
-        },
-        "locationTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título ubicación",
-          "widget": "input"
-        },
-        "location": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Ubicación",
-          "widget": "input"
-        },
-        "elsewhereTitle": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Título redes",
-          "widget": "input"
-        },
-        "cta": {
-          "type": "string",
-          "minLength": 1,
-          "title": "CTA",
-          "widget": "input"
-        }
-      },
-      "required": [
-        "metaTitle",
-        "metaDescription",
-        "eyebrow",
-        "lead",
-        "bioTitle",
-        "bio",
-        "hobbiesTitle",
-        "hobbies",
-        "experienceTitle",
-        "experience",
-        "capabilitiesTitle",
-        "capabilities",
-        "locationTitle",
-        "location",
-        "elsewhereTitle",
-        "cta"
-      ],
-      "additionalProperties": false,
-      "title": "Sobre mí",
-      "description": "Página /sobre-mi (/about): entidad Person."
     },
     "blog": {
       "type": "object",
@@ -1174,13 +1141,13 @@
     "meta",
     "nav",
     "hero",
-    "problem",
-    "authority",
     "services",
+    "doctors",
+    "receptionist",
+    "reviews",
     "faq",
     "contact",
     "footer",
-    "about",
     "blog",
     "brandManual"
   ],

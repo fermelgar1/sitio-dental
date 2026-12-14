@@ -20,13 +20,13 @@
         { "field": "meta", "label": "Metadatos" },
         { "field": "nav", "label": "Navegación" },
         { "field": "hero", "label": "Hero" },
-        { "field": "problem", "label": "Problema vs solución" },
-        { "field": "authority", "label": "Autoridad y experiencia" },
         { "field": "services", "label": "Servicios" },
+        { "field": "doctors", "label": "Doctores" },
+        { "field": "receptionist", "label": "Recepcionista virtual" },
+        { "field": "reviews", "label": "Opiniones" },
         { "field": "faq", "label": "Preguntas frecuentes" },
-        { "field": "contact", "label": "Contacto" },
+        { "field": "contact", "label": "Contacto / Visítanos" },
         { "field": "footer", "label": "Pie de página" },
-        { "field": "about", "label": "Sobre mí" },
         { "field": "blog", "label": "Blog" },
         { "field": "brandManual", "label": "Manual de marca" }
       ]
