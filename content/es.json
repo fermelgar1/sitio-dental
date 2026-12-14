@@ -43,7 +43,9 @@
         "icon": "sparkles",
         "name": "Limpieza dental",
         "description": "Quita sarro y manchas, y cuida tus encías.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "ortodoncia",
@@ -51,35 +53,45 @@
         "featured": true,
         "name": "Ortodoncia",
         "description": "Alinea tus dientes y mejora tu mordida.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "implantes",
         "icon": "tooth",
         "name": "Implantes dentales",
         "description": "Reemplaza un diente perdido con una pieza fija.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "blanqueamiento",
         "icon": "sun",
         "name": "Blanqueamiento",
         "description": "Dientes más blancos, de forma segura.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "endodoncia",
         "icon": "shield-check",
         "name": "Endodoncia",
         "description": "Tratamiento de conducto para salvar tu diente.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "odontopediatria",
         "icon": "heart",
         "name": "Odontopediatría",
         "description": "Consultas para niños, con calma y paciencia.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       }
     ]
   },
@@ -120,6 +132,14 @@
     ],
     "cta": "Hablar con la recepcionista",
     "note": "Te pedirá permiso para usar el micrófono. Si prefieres escribir, agenda por WhatsApp."
+  },
+  "assistant": {
+    "assistantName": "la recepcionista virtual",
+    "greeting": "Hola, gracias por llamar a {clinic}. Soy {name}. ¿En qué te puedo ayudar?",
+    "slotStepMinutes": 30,
+    "minNoticeMinutes": 120,
+    "bookingHorizonDays": 30,
+    "policies": []
   },
   "reviews": {
     "title": "Lo que dicen nuestros pacientes",

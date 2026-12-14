@@ -319,6 +319,20 @@
                 "title": "Destacado",
                 "description": "La especialidad del consultorio.",
                 "type": "boolean"
+              },
+              "durationMinutes": {
+                "default": 30,
+                "title": "Duración de la cita (min)",
+                "description": "Múltiplo del intervalo de agenda de la recepcionista.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "bookable": {
+                "default": true,
+                "title": "Agendable",
+                "description": "La recepcionista virtual puede agendarlo.",
+                "type": "boolean"
               }
             },
             "required": [
@@ -326,7 +340,9 @@
               "name",
               "description",
               "price",
-              "icon"
+              "icon",
+              "durationMinutes",
+              "bookable"
             ],
             "additionalProperties": false,
             "title": "Servicio"
@@ -517,6 +533,68 @@
       ],
       "additionalProperties": false,
       "title": "Recepcionista virtual"
+    },
+    "assistant": {
+      "type": "object",
+      "properties": {
+        "assistantName": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Nombre del asistente",
+          "widget": "input",
+          "description": "Con el que se presenta (p. ej. \"la recepcionista virtual\")."
+        },
+        "greeting": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Saludo",
+          "widget": "textarea",
+          "description": "Primera frase de la llamada. Placeholders: {clinic}, {name}."
+        },
+        "slotStepMinutes": {
+          "default": 30,
+          "title": "Intervalo de agenda (min)",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "minNoticeMinutes": {
+          "default": 120,
+          "title": "Anticipación mínima (min)",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "bookingHorizonDays": {
+          "default": 30,
+          "title": "Agenda hasta (días)",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "policies": {
+          "default": [],
+          "title": "Políticas",
+          "description": "Textos cortos que el agente puede decir: cancelación, pagos, seguros, estacionamiento…",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Política",
+            "widget": "textarea"
+          }
+        }
+      },
+      "required": [
+        "assistantName",
+        "greeting",
+        "slotStepMinutes",
+        "minNoticeMinutes",
+        "bookingHorizonDays",
+        "policies"
+      ],
+      "additionalProperties": false,
+      "title": "Recepcionista virtual · datos del agente"
     },
     "reviews": {
       "type": "object",
@@ -1151,6 +1229,7 @@
     "services",
     "doctors",
     "receptionist",
+    "assistant",
     "reviews",
     "faq",
     "contact",

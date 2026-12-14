@@ -10,7 +10,8 @@ Landing del consultorio, creada desde la base de `fermelgar1/portafolio` (Sitio 
 - `npm run lint`
 
 ## Arquitectura (contenido desacoplado del código)
-- `src/config/site.config.ts` — negocio, contacto, ubicación, redes, `routes` (alimenta sitemap/llms), helpers `localizedUrl`, `whatsappHref`
+- `src/config/site.config.ts` — doctores, redes, rating, `routes` (alimenta sitemap/llms), helpers `localizedUrl`, `whatsappHref`. Nombre, teléfono, WhatsApp, dirección, zona horaria y horario vienen de `content/clinic.json` (colección CMS `clinic`, sin idioma, `clinicSchema`)
+- `/clinic.json` y `/clinic.en.json` (`src/lib/clinic-data.ts`, validado con zod) — datos para la recepcionista de voz (`fermelgar1/elevenlabs-voice-agent`): clínica + grupo `assistant` + `services[].durationMinutes/bookable`
 - `src/config/theme.config.ts` — colores → variables `--theme-*` inyectadas en `<head>` → utilidades Tailwind (`bg-surface`, `text-ink`, `bg-brand`…) definidas en `src/app/globals.css`
 - `src/config/schema.config.ts` — grafo JSON-LD (`businessType: "Dentist"`; doctores como `Person`)
 - `content/{es,en}.json` — textos (los edita el CMS); esquema zod en `src/content/schema.ts` (tipos vía `z.infer`), validado al cargar en `src/content/index.ts` y por `npm run content` (prebuild, genera `content/schema.json`). `cms.config.json` = contrato con `fermelgar1/cms` (sitio `sitio-dental`)

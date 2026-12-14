@@ -37,6 +37,13 @@ export const serviceSchema = z
     price: text("Precio desde", 'Solo el monto, p. ej. "$500". "TODO" = se muestra "$___" y no va al JSON-LD.'),
     icon: z.enum(serviceIcons).meta({ title: "Icono" }),
     featured: z.boolean().optional().meta({ title: "Destacado", description: "La especialidad del consultorio." }),
+    durationMinutes: z
+      .number()
+      .int()
+      .positive()
+      .default(30)
+      .meta({ title: "Duración de la cita (min)", description: "Múltiplo del intervalo de agenda de la recepcionista." }),
+    bookable: z.boolean().default(true).meta({ title: "Agendable", description: "La recepcionista virtual puede agendarlo." }),
   })
   .meta({ title: "Servicio" });
 
@@ -60,6 +67,21 @@ export const reviewSchema = z
     rating: z.number().int().min(1).max(5).meta({ title: "Estrellas" }),
   })
   .meta({ title: "Reseña" });
+
+/** Datos del agente de voz (`/clinic.json`). */
+export const assistantSchema = z
+  .object({
+    assistantName: text("Nombre del asistente", 'Con el que se presenta (p. ej. "la recepcionista virtual").'),
+    greeting: longText("Saludo", "Primera frase de la llamada. Placeholders: {clinic}, {name}."),
+    slotStepMinutes: z.number().int().positive().default(30).meta({ title: "Intervalo de agenda (min)" }),
+    minNoticeMinutes: z.number().int().min(0).default(120).meta({ title: "Anticipación mínima (min)" }),
+    bookingHorizonDays: z.number().int().positive().default(30).meta({ title: "Agenda hasta (días)" }),
+    policies: z
+      .array(longText("Política"))
+      .default([])
+      .meta({ title: "Políticas", description: "Textos cortos que el agente puede decir: cancelación, pagos, seguros, estacionamiento…" }),
+  })
+  .meta({ title: "Recepcionista virtual · datos del agente" });
 
 export const siteContentSchema = z
   .object({
@@ -132,6 +154,7 @@ export const siteContentSchema = z
         note: longText("Nota", "Aviso bajo el botón (p. ej. permiso de micrófono)."),
       })
       .meta({ title: "Recepcionista virtual" }),
+    assistant: assistantSchema,
     reviews: z
       .object({
         title: text("Título"),
@@ -225,10 +248,102 @@ export const siteContentSchema = z
       .meta({ title: "Manual de marca", description: "/[lang]/marca (noindex)." }),
   })
   .strict()
+  .superRefine((content, ctx) => {
+    const step = content.assistant.slotStepMinutes;
+    content.services.items.forEach((service, i) => {
+      if (service.durationMinutes % step)
+        ctx.addIssue({
+          code: "custom",
+          path: ["services", "items", i, "durationMinutes"],
+          message: `Debe ser múltiplo de assistant.slotStepMinutes (${step})`,
+        });
+    });
+  })
   .meta({ title: "Contenido del sitio" });
+
+/** Día de la semana Schema.org (`openingHoursSpecification`). */
+export const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
+export type Weekday = (typeof weekdays)[number];
+
+const time = (title: string) =>
+  z
+    .string()
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
+    .meta({ title, description: "HH:MM (24 h)." });
+
+const digits = (title: string) =>
+  z
+    .string()
+    .regex(/^\d{10,15}$/)
+    .meta({ title, description: "Formato internacional sin +, espacios ni guiones (p. ej. 523310669107)." });
+
+/**
+ * Datos del consultorio sin idioma (`content/clinic.json`, colección `clinic` del CMS).
+ * Los lee `site.config.ts`; alimentan la página, el JSON-LD, llms.txt y `/clinic.json`.
+ */
+export const clinicSchema = z
+  .object({
+    name: text("Nombre del consultorio"),
+    shortName: text("Nombre corto", "Header en móvil."),
+    phone: digits("Teléfono"),
+    phoneDisplay: text("Teléfono (como se muestra)"),
+    whatsapp: digits("WhatsApp"),
+    timezone: z
+      .string()
+      .refine((tz) => {
+        try {
+          new Intl.DateTimeFormat("en", { timeZone: tz });
+          return true;
+        } catch {
+          return false;
+        }
+      }, "Zona horaria IANA inválida")
+      .meta({ title: "Zona horaria", description: "IANA, p. ej. America/Mexico_City." }),
+    address: z
+      .object({
+        street: text("Calle y número"),
+        neighborhood: text("Colonia"),
+        postalCode: text("Código postal"),
+        city: text("Ciudad"),
+        region: text("Estado"),
+        regionCode: text("Clave del estado"),
+        country: text("País"),
+        countryCode: z.string().regex(/^[A-Z]{2}$/).meta({ title: "Clave del país (ISO, p. ej. MX)" }),
+      })
+      .meta({ title: "Dirección" }),
+    openingHours: z
+      .array(
+        z
+          .object({
+            days: z.array(z.enum(weekdays).meta({ title: "Día" })).min(1).meta({ title: "Días" }),
+            opens: time("Abre"),
+            closes: time("Cierra"),
+          })
+          .refine((h) => h.opens < h.closes, { message: "Debe abrir antes de cerrar", path: ["closes"] })
+          .meta({ title: "Horario" }),
+      )
+      .superRefine((entries, ctx) => {
+        // Bloques del mismo día no se traslapan (ni repiten el día).
+        for (const day of weekdays) {
+          const ranges = entries
+            .map((h, i) => ({ ...h, i }))
+            .filter((h) => h.days.includes(day))
+            .sort((a, b) => a.opens.localeCompare(b.opens));
+          for (const h of entries) if (h.days.filter((d) => d === day).length > 1) ctx.addIssue({ code: "custom", message: `${day} repetido` });
+          for (let k = 1; k < ranges.length; k++)
+            if (ranges[k].opens < ranges[k - 1].closes)
+              ctx.addIssue({ code: "custom", path: [ranges[k].i, "opens"], message: `Se traslapa con otro bloque del ${day}` });
+        }
+      })
+      .meta({ title: "Horario", description: "Días no listados = cerrado. Un día puede tener varios bloques (p. ej. mañana y tarde) que no se traslapen; no cruza medianoche." }),
+  })
+  .strict()
+  .meta({ title: "Datos del consultorio" });
 
 export type SiteContent = z.infer<typeof siteContentSchema>;
 export type Faq = z.infer<typeof faqSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type DoctorContent = z.infer<typeof doctorContentSchema>;
 export type Review = z.infer<typeof reviewSchema>;
+export type Assistant = z.infer<typeof assistantSchema>;
+export type Clinic = z.infer<typeof clinicSchema>;

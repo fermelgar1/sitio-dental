@@ -43,7 +43,9 @@
         "icon": "sparkles",
         "name": "Dental cleaning",
         "description": "Removes tartar and stains, and keeps your gums healthy.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "ortodoncia",
@@ -51,35 +53,45 @@
         "featured": true,
         "name": "Orthodontics",
         "description": "Straighten your teeth and improve your bite.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "implantes",
         "icon": "tooth",
         "name": "Dental implants",
         "description": "Replace a missing tooth with a fixed one.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "blanqueamiento",
         "icon": "sun",
         "name": "Teeth whitening",
         "description": "Whiter teeth, safely.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "endodoncia",
         "icon": "shield-check",
         "name": "Root canal",
         "description": "Treatment to save a damaged tooth.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       },
       {
         "id": "odontopediatria",
         "icon": "heart",
         "name": "Kids' dentistry",
         "description": "Visits for children, calm and patient.",
-        "price": "TODO"
+        "price": "TODO",
+        "durationMinutes": 30,
+        "bookable": true
       }
     ]
   },
@@ -120,6 +132,14 @@
     ],
     "cta": "Talk to the receptionist",
     "note": "It will ask for microphone access. Prefer to text? Book on WhatsApp."
+  },
+  "assistant": {
+    "assistantName": "the virtual receptionist",
+    "greeting": "Hi, thanks for calling {clinic}. I'm {name}. How can I help you?",
+    "slotStepMinutes": 30,
+    "minNoticeMinutes": 120,
+    "bookingHorizonDays": 30,
+    "policies": []
   },
   "reviews": {
     "title": "What our patients say",

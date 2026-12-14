@@ -10,6 +10,14 @@
   "defaultLocale": "es",
   "collections": [
     {
+      "name": "clinic",
+      "label": "Datos del consultorio",
+      "type": "singleton",
+      "path": "content/clinic.json",
+      "schema": "content/clinic.schema.json",
+      "i18n": false
+    },
+    {
       "name": "content",
       "label": "Contenido del sitio",
       "type": "singleton",
@@ -23,6 +31,7 @@
         { "field": "services", "label": "Servicios" },
         { "field": "doctors", "label": "Doctores" },
         { "field": "receptionist", "label": "Recepcionista virtual" },
+        { "field": "assistant", "label": "Recepcionista virtual · datos del agente" },
         { "field": "reviews", "label": "Opiniones" },
         { "field": "faq", "label": "Preguntas frecuentes" },
         { "field": "contact", "label": "Contacto / Visítanos" },

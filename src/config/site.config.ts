@@ -1,10 +1,16 @@
 /**
- * Configuración central del sitio: todo lo que identifica al consultorio vive aquí
- * (negocio, dirección, teléfono, horario, doctores, redes, rating y recepcionista virtual).
- * Los textos visibles van en `content/{es,en}.json`.
+ * Configuración central del sitio: doctores, redes, rating, recepcionista virtual y rutas.
+ * Nombre, dirección, teléfono, WhatsApp, zona horaria y horario se editan en el CMS
+ * (`content/clinic.json`, validado con `clinicSchema`); los textos visibles, en `content/{es,en}.json`.
  *
  * Los valores marcados con TODO son placeholders a reemplazar antes de producción.
  */
+
+import type { Clinic } from "@/content/schema";
+import clinicJson from "../../content/clinic.json";
+
+/** Datos del consultorio editables en el CMS (se validan con zod en `src/content/index.ts` y en prebuild). */
+const clinic = clinicJson as Clinic;
 
 export const locales = ["es", "en"] as const;
 export type Locale = (typeof locales)[number];
@@ -23,9 +29,7 @@ export const localeTags: Record<Locale, { hreflang: string; og: string; label: s
 export const ELEVENLABS_AGENT_ID = "agent_8001m991ge2rfpgbeayyxt1nhaxd"; // "Recepcionista Dental (demo)"
 export const voiceAgentEnabled = !/^TU_/.test(ELEVENLABS_AGENT_ID);
 
-/** Día de la semana Schema.org (`openingHoursSpecification`). */
-export type Weekday = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
-export const weekdays: readonly Weekday[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+export { weekdays, type Weekday } from "@/content/schema";
 
 export interface Doctor {
   /** Slug estable; enlaza con `doctors.items[].id` en content. */
@@ -51,18 +55,20 @@ export const siteConfig = {
   /** URL pública sin barra final. Se puede sobreescribir con NEXT_PUBLIC_SITE_URL. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://example.com").replace(/\/$/, ""), // TODO: dominio real del consultorio
 
-  name: "Giovanny López Odontología Integral",
+  name: clinic.name,
   /** Nombre corto (header en móvil). */
-  shortName: "Giovanny López",
+  shortName: clinic.shortName,
+  /** Zona horaria IANA del consultorio (agenda de la recepcionista). */
+  timezone: clinic.timezone,
 
   /** Imagen para redes (Open Graph/Twitter), 1200x630 por idioma. TODO: regenerar con `npm run brand` para el consultorio. */
   ogImage: { es: "/og-image.png", en: "/og-image-en.png" } as Record<Locale, string>,
 
   contact: {
     /** Número internacional sin "+", espacios ni guiones (formato wa.me / tel:). */
-    phone: "523310669107",
-    phoneDisplay: "+52 331 066 9107",
-    whatsapp: "523310669107",
+    phone: clinic.phone,
+    phoneDisplay: clinic.phoneDisplay,
+    whatsapp: clinic.whatsapp,
     whatsappMessage: {
       es: "Hola, quiero agendar una cita",
       en: "Hi, I'd like to book an appointment",
@@ -70,28 +76,15 @@ export const siteConfig = {
   },
 
   location: {
-    street: "C. del Novillo 973",
-    neighborhood: "Fracc. La Herradura",
-    postalCode: "47182",
-    city: "Arandas",
-    region: "Jalisco",
-    regionCode: "JAL",
-    country: "México",
-    countryCode: "MX",
+    ...clinic.address,
     /** Coordenadas exactas del consultorio. TODO: tomarlas de Google Maps; null = se omiten del JSON-LD. */
     geo: null as { latitude: number; longitude: number } | null,
     /** Enlace a la ficha de Google Maps. TODO: URL de la ficha; vacío = búsqueda por dirección. */
     mapsUrl: "" as string,
   },
 
-  /** Horario (editable solo aquí): días no listados = cerrado. */
-  openingHours: [
-    {
-      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as Weekday[],
-      opens: "10:00",
-      closes: "14:00",
-    },
-  ],
+  /** Horario (CMS): días no listados = cerrado. */
+  openingHours: clinic.openingHours,
 
   /** Calificación pública en Google. */
   rating: {
