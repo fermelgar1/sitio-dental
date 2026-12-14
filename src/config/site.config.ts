@@ -49,7 +49,7 @@ export interface Route {
 
 export const siteConfig = {
   /** URL pública sin barra final. Se puede sobreescribir con NEXT_PUBLIC_SITE_URL. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(/\/$/, ""), // TODO: dominio real del consultorio
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://example.com").replace(/\/$/, ""), // TODO: dominio real del consultorio
 
   name: "Giovanny López Odontología Integral",
   /** Nombre corto (header en móvil). */

@@ -20,12 +20,18 @@ Generado en build: `/llms.txt`, `/llms-full.txt`, `/robots.txt`, `/sitemap.xml` 
 
 Dominio: `NEXT_PUBLIC_SITE_URL=https://tu-dominio.com npm run build`. Busca `TODO` para los placeholders pendientes.
 
-## Deploy (Cloudflare Workers, static assets)
+## Deploy (GitHub Actions → Cloudflare Workers, static assets)
 
-1. Cloudflare → Workers & Pages → Create → Import a repository → `fermelgar1/sitio-dental`.
-2. Build command: `npm run build`. Deploy command: `npx wrangler deploy` (lee `wrangler.jsonc`, que sirve `out/`).
-3. Settings → Build → Variables (de *build*, no de runtime): `NEXT_PUBLIC_SITE_URL=https://<dominio>` (TODO: dominio real del consultorio). Node se fija con `.node-version` (22).
-4. Cada push a `main` despliega a producción; las demás ramas generan preview.
+`.github/workflows/ci.yml`: en cada PR corre lint + build (incluye `npm run media`: imágenes del CMS → AVIF/WebP, con caché de `.cache/media`); en cada push a `main` además despliega `out/` con `wrangler deploy` (lee `wrangler.jsonc`). Se usa Workers static assets —el reemplazo recomendado de Pages— con los mismos `_redirects`/`_headers`.
+
+Configurar una vez (repo → Settings → Secrets and variables → Actions):
+- Secreto `CLOUDFLARE_API_TOKEN` (plantilla *Edit Cloudflare Workers*).
+- Variables `CLOUDFLARE_ACCOUNT_ID` (mientras falte, el job `deploy` se omite), `NEXT_PUBLIC_SITE_URL=https://<dominio>` (TODO: dominio real) y `CMS_MEDIA_ORIGIN`.
+- Si el Worker estaba conectado a Git en Cloudflare (Workers Builds), desconectarlo para no desplegar dos veces.
+
+Estado del deploy para el CMS:
+- GitHub registra cada deploy en el environment `production`: `GET /repos/fermelgar1/sitio-dental/deployments?environment=production&sha=<commit>` + `…/deployments/{id}/statuses` (`in_progress` / `success` / `failure`).
+- El sitio publica `/version.json` (`{ sha, builtAt }`, `no-store`): cuando `sha` coincide con el commit del CMS, el cambio ya está en línea.
 
 `public/_redirects` hace el 301 de `/` → `/es/` y `public/_headers` añade cabeceras de seguridad y caché inmutable para `/_next/static/*`.
 
